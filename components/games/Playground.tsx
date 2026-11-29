@@ -6,11 +6,13 @@ import { ShipIt } from "./ShipIt";
 import { PipelinePanic } from "./PipelinePanic";
 import { BugSquash } from "./BugSquash";
 import { ProductDetective } from "./ProductDetective";
+import { KeepItAlive } from "./KeepItAlive";
 
-type Tab = "detective" | "bug-squash" | "ship-it" | "pipeline-panic";
+type Tab = "detective" | "keep-alive" | "bug-squash" | "ship-it" | "pipeline-panic";
 
 const tabs: { id: Tab; label: string; blurb: string }[] = [
   { id: "detective", label: "Product Detective", blurb: "One real product. Check the facts, then take a position." },
+  { id: "keep-alive", label: "Keep It Alive", blurb: "Twelve months, one decision a month. Keep the company alive." },
   { id: "bug-squash", label: "Bug Squash", blurb: "Thirty seconds. Tap the bugs before they escape." },
   { id: "ship-it", label: "Ship It", blurb: "Call features ship, defer, or cut. First three are practice." },
   { id: "pipeline-panic", label: "Pipeline Panic", blurb: "Route each deploy. The first three teach the rules." },
@@ -46,6 +48,8 @@ export function Playground() {
 
       {tab === "detective" ? (
         <ProductDetective />
+      ) : tab === "keep-alive" ? (
+        <KeepItAlive />
       ) : tab === "bug-squash" ? (
         <BugSquash />
       ) : tab === "ship-it" ? (
