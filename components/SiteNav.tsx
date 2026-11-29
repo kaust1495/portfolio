@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { person } from "@/content/profile";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 const destinations = [
   { href: "/work", label: "Work" },
@@ -125,6 +126,8 @@ export function SiteNav() {
           >
             Résumé<span aria-hidden="true"> ↗</span>
           </a>
+
+          <ThemeSwitch />
 
           {/* ⌘K is desktop-only: phones have no ⌘ key. The wrapper carries the
               responsive display — .btn is unlayered CSS and beats `hidden`. */}
