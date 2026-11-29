@@ -33,7 +33,20 @@ export function Home() {
           <span>Selected work · 2024–2026</span>
         </div>
 
-        <div className="mt-12 md:mt-16">
+        <div className="mt-12 grid items-center gap-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_300px] md:gap-12">
+        <div className="rise order-first w-36 md:order-last md:w-full" style={{ animationDelay: "20ms" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/kaustubh-portrait.webp"
+            alt="Kaustubh Jain"
+            width={300}
+            height={375}
+            fetchPriority="high"
+            className="portrait-frame w-full"
+            style={{ aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "50% 20%" }}
+          />
+        </div>
+        <div>
           <h1 className="display rise" style={{ animationDelay: "40ms" }}>
             {hero.name}
           </h1>
@@ -67,6 +80,7 @@ export function Home() {
           <p className="rise mt-6 text-xs" style={{ color: "var(--faint)", animationDelay: "170ms" }}>
             {hero.location}
           </p>
+        </div>
         </div>
       </section>
 
