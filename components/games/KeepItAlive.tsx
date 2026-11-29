@@ -8,6 +8,12 @@ import {
   endingFor,
   initialState,
   keepAliveCopy,
+  breakEvenCustomers,
+  contributionPerCustomer,
+  fixedMonthly,
+  forecastChoice,
+  marginalCost,
+  supportLoad,
   MONTHS,
   START,
   type BizState,
@@ -184,6 +190,9 @@ export function KeepItAlive() {
             <button onClick={start} className="btn btn--primary">
               Open the books
             </button>
+            <p className="max-w-[52ch] text-pretty text-xs" style={{ color: "var(--muted)" }}>
+              {keepAliveCopy.assumptions}
+            </p>
           </div>
         )}
 
@@ -235,6 +244,12 @@ export function KeepItAlive() {
                   tone={state.morale < 35 ? "#c0492b" : "#b98a2f"}
                 />
               </div>
+              {/* Live unit economics, recomputed from current state every month */}
+              <p className="font-mono text-[11px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                {`price $${state.price}/mo · marginal ${money(marginalCost())}/customer · fixed ${money(fixedMonthly(state))}/mo · contribution ${money(contributionPerCustomer(state))}/customer · break-even ${
+                  breakEvenCustomers(state) === Infinity ? "never" : `${breakEvenCustomers(state)} customers`
+                } · support load ${Math.round(supportLoad(state) * 100)}%`}
+              </p>
             </div>
 
             {/* The month and its decision */}
@@ -267,6 +282,11 @@ export function KeepItAlive() {
                       </span>
                       <span className="text-sm leading-snug" style={{ color: "var(--muted)" }}>
                         {c.pitch}
+                      </span>
+                      <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[11px]" style={{ color: "var(--coral-ink)" }}>
+                        {forecastChoice(c).map((f) => (
+                          <span key={f}>{f}</span>
+                        ))}
                       </span>
                     </button>
                   );
