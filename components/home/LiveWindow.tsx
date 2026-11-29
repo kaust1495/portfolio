@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const APP_URL = "https://firststeplegalai.lovable.app/";
 
@@ -11,9 +11,27 @@ const APP_URL = "https://firststeplegalai.lovable.app/";
  */
 export function LiveWindow() {
   const [loaded, setLoaded] = useState(false);
+  // The embedded app captures wheel and touch scrolling, which traps visitors
+  // inside it. Keep it inert until they click it; leave it again with the
+  // pointer, Escape, or the "scroll the page" button.
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(false);
+    const onDown = (e: Event) => {
+      if (!(e.target as Element | null)?.closest?.(".livewindow")) setActive(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [active]);
 
   return (
-    <div className="livewindow mt-6">
+    <div className="livewindow mt-6" onMouseLeave={() => setActive(false)}>
       <div className="livewindow-chrome">
         <span className="livewindow-dots" aria-hidden="true">
           <i /><i /><i />
@@ -22,6 +40,11 @@ export function LiveWindow() {
           <span className="livewindow-lock" aria-hidden="true">●</span>
           firststeplegalai.lovable.app
         </span>
+        {active && (
+          <button type="button" className="livewindow-release" onClick={() => setActive(false)}>
+            scroll the page
+          </button>
+        )}
         <a
           className="livewindow-open"
           href={APP_URL}
@@ -37,6 +60,16 @@ export function LiveWindow() {
             <span>loading the live app…</span>
           </div>
         )}
+        {!active && (
+          <button
+            type="button"
+            className="livewindow-shield"
+            onClick={() => setActive(true)}
+            aria-label="Use the live app"
+          >
+            <span>click to use the app</span>
+          </button>
+        )}
         <iframe
           src={APP_URL}
           title="FirstStep Legal AI, live"
@@ -47,7 +80,7 @@ export function LiveWindow() {
         />
       </div>
       <p className="livewindow-caption">
-        The deployed app, running in this page. Anything you do here is the
+        The deployed app, running in this page. Click it to use it. Anything you do here is the
         real product, not a replay.
       </p>
     </div>
