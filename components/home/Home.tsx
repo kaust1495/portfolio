@@ -5,6 +5,7 @@ import { NowStrip } from "./NowStrip";
 import { RecentBuilds } from "./RecentBuilds";
 import { WorkMap } from "./WorkMap";
 import { LiveWindow } from "./LiveWindow";
+import { WalkTour } from "./WalkTour";
 
 /** Receipts, not adjectives. Every line traces to content/profile.ts. */
 const receipts = [
@@ -96,6 +97,25 @@ export function Home() {
         </FadeIn>
         <FadeIn delay={0.06}>
           <LiveWindow />
+        </FadeIn>
+      </section>
+
+      {/* ── The walk: a figure strolls through the projects ───── */}
+      <section className="wrap mt-12 scroll-mt-20" id="walk">
+        <FadeIn>
+          <p className="label">The walk</p>
+          <h2 className="h2 mt-1.5">
+            Follow the road. <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>Every stop is something I built.</em>
+          </h2>
+          <p className="mt-3 max-w-[56ch]" style={{ color: "var(--muted)" }}>
+            He walks the projects on his own and each one plays when he
+            arrives. Use Back and Next to revisit a stop, or pause him.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.06}>
+          <div className="mt-6">
+            <WalkTour />
+          </div>
         </FadeIn>
       </section>
 
