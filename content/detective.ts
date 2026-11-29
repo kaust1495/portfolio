@@ -56,42 +56,42 @@ export const detectiveProducts: DetectiveProduct[] = [
     hint: "Language-learning app built around streaks and gamified lessons.",
     facts: [
       {
-        question: "What does Duolingo's free tier include?",
+        question: "How does Duolingo pitch the way you learn?",
         options: [
-          "All core learning content, with ads",
-          "Only one language, then you pay",
-          "A 7-day trial, then you pay",
-          "Lessons only, no practice tools",
+          "Quick, bite-sized, game-like lessons",
+          "Semester-long structured courses",
+          "Live video classes with teachers",
+          "Vocabulary lists, nothing else",
         ],
         answer: 0,
-        why: "Duolingo lists learning content in the free tier; the paid Super tier removes ads and adds extras.",
-        source: "https://www.duolingo.com/super",
+        why: "Duolingo's homepage: free, fun, effective - 'quick, bite-sized lessons' with game-like features, challenges and reminders.",
+        source: "https://www.duolingo.com/",
       },
       {
-        question: "Which of these is Duolingo's paid subscription?",
-        options: ["Super", "Duolingo Plus Ultra", "Owl Premium", "Lingua Pro"],
+        question: "Besides languages, what has Duolingo started teaching?",
+        options: ["Chess", "Cooking", "Computer programming", "Driving theory"],
         answer: 0,
-        why: "The paid tier is called Super Duolingo.",
-        source: "https://www.duolingo.com/super",
+        why: "Duolingo's homepage pitches 'the most fun way to learn languages, chess, and more'.",
+        source: "https://www.duolingo.com/",
       },
     ],
     debate: {
-      question: "Where should Duolingo's next growth come from?",
+      question: "Duolingo can fund one big bet next. Which learner problem should it solve first?",
       positions: [
         {
-          title: "New subjects beyond language",
-          reasoning: "The streak-and-lesson loop already works for music, maths and chess; the same engine teaches anything bite-sized.",
-          tradeoff: "Each new subject is shallower than a specialist app, and the brand stops meaning 'language'.",
+          title: "Casual learners stall after the basics",
+          reasoning: "The streak loop is great at starting habits but weaker at deep skill; new subjects and harder paths keep people growing.",
+          tradeoff: "Depth breaks the light, playful loop that drives daily retention.",
         },
         {
-          title: "Monetise language learners harder",
-          reasoning: "The proven payers are already here; more of the free loop can be gated behind Super and Max.",
-          tradeoff: "More friction in the free tier pushes casual learners out before they ever convert.",
+          title: "Free learners never pay",
+          reasoning: "The huge free base is the asset; smarter paywalls and Super features turn usage into revenue.",
+          tradeoff: "More gates in the free tier push casual learners away before they ever convert.",
         },
         {
-          title: "Double down on learning outcomes",
-          reasoning: "Certified, measurable progress builds a durable brand and justifies price rises.",
-          tradeoff: "Harder, more serious content can break the playful loop that drives daily retention.",
+          title: "Serious learners outgrow the app",
+          reasoning: "Certified, measurable progress keeps advanced learners and justifies higher prices.",
+          tradeoff: "Serious content narrows the fun-first brand.",
         },
       ],
     },
@@ -104,36 +104,46 @@ export const detectiveProducts: DetectiveProduct[] = [
     hint: "All-in-one workspace: docs, databases, projects and wikis.",
     facts: [
       {
-        question: "What does Notion's Free plan cost per seat?",
-        options: ["$0", "$5", "$8", "$12"],
+        question: "What does Notion pitch itself as?",
+        options: [
+          "A shared brain for your team - docs, projects, meetings and tools together",
+          "A design tool for interfaces",
+          "A video-call app for remote teams",
+          "A payroll and HR system",
+        ],
         answer: 0,
-        why: "Notion's pricing page lists the Free plan at $0 per seat per month.",
-        source: "https://www.notion.com/pricing",
+        why: "Notion's homepage: 'A shared brain for your team and agents' - docs, projects, meetings and tools together.",
+        source: "https://www.notion.com/",
       },
       {
-        question: "Which plan does Notion position for small teams, and at what price?",
-        options: ["Plus at $10 per seat/month", "Team at $25 per seat/month", "Pro at $4 per seat/month", "Startup at $50 flat/month"],
+        question: "Who is Notion's Free plan positioned for?",
+        options: [
+          "Individuals organizing personal projects and life",
+          "Large enterprises",
+          "Schools and universities only",
+          "Government agencies",
+        ],
         answer: 0,
-        why: "The pricing page lists Plus at $10 per seat per month 'for small teams and professionals'.",
+        why: "The pricing page describes the Free plan as 'for individuals to organize personal projects and life'.",
         source: "https://www.notion.com/pricing",
       },
     ],
     debate: {
-      question: "What is Notion's strongest strategic move from here?",
+      question: "Which user problem should Notion prioritise next?",
       positions: [
         {
-          title: "Swallow more of the stack",
+          title: "Teams drown in scattered tools",
           reasoning: "Calendar, mail, sites and forms pull more daily work into one subscription and raise switching costs.",
           tradeoff: "Every added tool competes with a specialist that does that one job better.",
         },
         {
-          title: "Make AI the paid differentiator",
-          reasoning: "AI features justify higher tiers and are the clearest reason to upgrade today.",
+          title: "Knowledge is useless if AI can't use it",
+          reasoning: "Turning docs and meetings into agent context makes Notion the input layer for AI work.",
           tradeoff: "AI inference costs eat margin, and every rival ships the same bullet points.",
         },
         {
-          title: "Push harder into enterprise",
-          reasoning: "Larger contracts, security features and admin controls grow revenue per customer.",
+          title: "Big companies need control",
+          reasoning: "Security, admin and compliance features unlock enterprise contracts.",
           tradeoff: "Long sales cycles sit awkwardly on a product-led, bottoms-up motion.",
         },
       ],
@@ -147,11 +157,16 @@ export const detectiveProducts: DetectiveProduct[] = [
     hint: "Collaborative interface-design tool that runs in the browser.",
     facts: [
       {
-        question: "What does Figma's Starter plan cost?",
-        options: ["Free", "$3 per seat/month", "$12 per seat/month", "$15 per seat/month"],
+        question: "What is Figma's core pitch?",
+        options: [
+          "A collaborative canvas where teammates design together",
+          "A plugin marketplace for Photoshop",
+          "A stock-image library",
+          "A font-hosting service",
+        ],
         answer: 0,
-        why: "Figma's pricing page lists the Starter plan as Free.",
-        source: "https://www.figma.com/pricing/",
+        why: "Figma's homepage: 'The collaborative canvas for design, code, and AI' - teammates work in the same space, together.",
+        source: "https://www.figma.com/",
       },
       {
         question: "What does the free Starter plan limit you to?",
@@ -167,21 +182,21 @@ export const detectiveProducts: DetectiveProduct[] = [
       },
     ],
     debate: {
-      question: "Where should Figma grow beyond its designer core?",
+      question: "Which user should Figma serve next?",
       positions: [
         {
-          title: "Broaden to every knowledge worker",
+          title: "Every knowledge worker",
           reasoning: "Slides, Buzz and Sites put Figma in front of people who never open a design file.",
           tradeoff: "Each general-audience product dilutes the focus that won designers in the first place.",
         },
         {
-          title: "Deepen design-to-code",
+          title: "The developers designers already work with",
           reasoning: "Dev Mode and specs tighten the designer-developer handoff, where teams already pay.",
           tradeoff: "A smaller, professional audience caps how big the story gets.",
         },
         {
-          title: "Monetise AI add-ons",
-          reasoning: "AI add-ons on all plans create a new revenue line on top of seats.",
+          title: "The AI-assisted solo creator",
+          reasoning: "AI add-ons let one person ship what used to take a small team.",
           tradeoff: "Per-seat AI pricing invites pushback when every tool charges for the same models.",
         },
       ],
@@ -202,35 +217,35 @@ export const detectiveProducts: DetectiveProduct[] = [
         source: "https://zerodha.com/pricing",
       },
       {
-        question: "What does Zerodha charge for intraday and F&O trades?",
+        question: "What did Zerodha set out to break for Indian traders?",
         options: [
-          "Flat ₹20 or 0.03% per executed order, whichever is lower",
-          "1% of trade value",
-          "₹500 per month, unlimited trades",
-          "Nothing - all trading is free",
+          "The cost, support and technology barriers",
+          "The language barrier to English markets",
+          "The paperwork for foreign accounts",
+          "The tax on long-term investing",
         ],
         answer: 0,
-        why: "The pricing page lists flat ₹20 or 0.03% (whichever is lower) per executed order on intraday and futures; options are a flat ₹20.",
-        source: "https://zerodha.com/pricing",
+        why: "Zerodha's about page: started on 15 August 2010 with the goal of breaking all barriers that traders and investors face in India - cost, support and technology.",
+        source: "https://zerodha.com/about/",
       },
     ],
     debate: {
-      question: "What keeps Zerodha's zero-brokerage delivery model sustainable?",
+      question: "Zerodha's free investors and paying traders want different things. Who should it build for?",
       positions: [
         {
-          title: "Active traders fund the free investors",
+          title: "First-time investors",
+          reasoning: "Education and safety features grow the next decade's base; Zerodha already runs open learning initiatives.",
+          tradeoff: "Education does not pay today; revenue still comes from traders.",
+        },
+        {
+          title: "The active traders who fund it",
           reasoning: "Intraday and F&O fees from frequent traders pay for the platform that delivery investors use free.",
           tradeoff: "Revenue leans on trading volumes and on regulations that keep tightening around derivatives.",
         },
         {
-          title: "Extreme cost discipline",
+          title: "Neither - keep costs low for everyone",
           reasoning: "No ad spend and no sales army keeps the cost base low enough that ₹0 delivery still works.",
           tradeoff: "Low marketing spend hands louder rivals the top of the funnel.",
-        },
-        {
-          title: "The product ecosystem keeps users in",
-          reasoning: "Kite, Coin and Console make leaving inconvenient once a portfolio lives there.",
-          tradeoff: "Every adjacent product adds surface area to maintain and secure.",
         },
       ],
     },
@@ -243,11 +258,16 @@ export const detectiveProducts: DetectiveProduct[] = [
     hint: "Music and podcast streaming with a free ad-supported tier.",
     facts: [
       {
-        question: "What does Spotify's free tier cost the listener?",
-        options: ["Nothing - it is ad-supported", "Half the Premium price", "Free for students only", "One rupee for the first year"],
+        question: "What do Spotify's free listeners trade for free music?",
+        options: [
+          "They listen with ads",
+          "They can only play 10 songs a day",
+          "They pay with their playlists",
+          "Nothing at all - there is no catch",
+        ],
         answer: 0,
-        why: "Spotify's support pages: basic functions such as playing music are totally free; Premium is the paid upgrade.",
-        source: "https://support.spotify.com/us/article/what-is-spotify/",
+        why: "The basic version of Spotify is free and ad-supported: ads are the trade for free listening (per Android Authority's Spotify explainer).",
+        source: "https://www.androidauthority.com/what-is-spotify-1129032/",
       },
       {
         question: "If free listeners don't pay Spotify, who does?",
@@ -258,21 +278,21 @@ export const detectiveProducts: DetectiveProduct[] = [
       },
     ],
     debate: {
-      question: "Streaming music has thin margins. What is Spotify's best margin fix?",
+      question: "Streaming margins are thin. Which listener problem should Spotify spend on?",
       positions: [
         {
-          title: "Own more of the content",
-          reasoning: "Podcasts and audiobooks Spotify owns don't pay out per-stream royalties to labels.",
+          title: "Free listeners drown in ads before they upgrade",
+          reasoning: "A better free experience grows the funnel that Premium converts from.",
+          tradeoff: "Free users are the ad inventory; making free nicer cuts both ways.",
+        },
+        {
+          title: "Fans want more than the catalogue",
+          reasoning: "Podcasts, audiobooks and exclusives give reasons to stay that labels can't tax per stream.",
           tradeoff: "Exclusive content is an expensive bet, and hits are unpredictable.",
         },
         {
-          title: "Raise prices and sell bundles",
-          reasoning: "Higher tiers and bundles lift average revenue per user without new products.",
-          tradeoff: "Price rises risk churn, especially in price-sensitive markets.",
-        },
-        {
-          title: "Become the artist marketplace",
-          reasoning: "Tools and promotion for artists, taking a cut, monetise the supply side instead of listeners.",
+          title: "Artists want tools and audiences",
+          reasoning: "Serving artists monetises the supply side instead of squeezing listeners.",
           tradeoff: "Charging artists strains the relationships the catalogue depends on.",
         },
       ],
@@ -286,22 +306,32 @@ export const detectiveProducts: DetectiveProduct[] = [
     hint: "Channel-based workplace messaging owned by Salesforce.",
     facts: [
       {
-        question: "How much message history does Slack's free plan keep?",
-        options: ["90 days", "Unlimited", "10,000 messages", "One year"],
+        question: "How does Slack organise a team's communication?",
+        options: [
+          "In channels",
+          "In private inboxes",
+          "In daily email digests",
+          "In spreadsheet threads",
+        ],
         answer: 0,
-        why: "Slack's pricing page lists the free plan with 90 days of message history.",
-        source: "https://slack.com/pricing",
+        why: "Slack's homepage: teams build together in channels - 'all your people and AI agents working together'.",
+        source: "https://www.slack.com/",
       },
       {
-        question: "How many apps can a free Slack workspace connect?",
-        options: ["Up to 10", "Unlimited", "3", "None - integrations are paid only"],
+        question: "What happens to a free workspace's older messages?",
+        options: [
+          "Only 90 days of history is kept",
+          "They are deleted after a week",
+          "They are emailed as a monthly archive",
+          "Nothing - history is unlimited on every plan",
+        ],
         answer: 0,
-        why: "The free plan includes up to 10 apps.",
+        why: "Slack's pricing page lists the free plan with 90 days of message history - older messages pass the limit.",
         source: "https://slack.com/pricing",
       },
     ],
     debate: {
-      question: "Is the 90-day history wall on Slack's free plan good strategy?",
+      question: "Free teams hit Slack's 90-day history wall. Is the wall good strategy?",
       positions: [
         {
           title: "Yes - it converts at the moment of pain",
@@ -397,7 +427,7 @@ export const detectiveProducts: DetectiveProduct[] = [
       },
     ],
     debate: {
-      question: "Ten-minute delivery burns cash. What is Zepto's best path to profit?",
+      question: "Ten-minute delivery burns cash. What should Zepto prioritise?",
       positions: [
         {
           title: "Expand beyond groceries",
@@ -445,20 +475,20 @@ export const detectiveProducts: DetectiveProduct[] = [
       },
     ],
     debate: {
-      question: "Food delivery growth is maturing. Where is Swiggy's next leg?",
+      question: "Food delivery is maturing. What should a Swiggy session become?",
       positions: [
         {
-          title: "Quick commerce via Instamart",
-          reasoning: "Groceries and essentials raise order frequency far beyond meals.",
+          title: "An everything store",
+          reasoning: "Instamart groceries and essentials raise order frequency far beyond meals.",
           tradeoff: "Quick commerce burns cash against Zepto and Blinkit on every order.",
         },
         {
-          title: "Dining out and experiences",
+          title: "A going-out companion",
           reasoning: "Restaurant discovery and table bookings monetise demand without paying delivery fleets.",
           tradeoff: "It is a different business muscle than logistics.",
         },
         {
-          title: "Profitability discipline",
+          title: "A profitable utility",
           reasoning: "Tighter costs on the core business prove the model to public markets.",
           tradeoff: "Slower investment hands the growth story to competitors.",
         },
