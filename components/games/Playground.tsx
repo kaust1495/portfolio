@@ -54,7 +54,7 @@ export function Playground() {
         href="https://plc-quest.lovable.app"
         target="_blank"
         rel="noreferrer"
-        className="mt-6 flex items-center justify-between gap-4 rounded-2xl border p-5 transition-colors"
+        className="mt-6 flex flex-col items-start gap-2 rounded-2xl border p-5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4"
         style={{ borderColor: "var(--rule-soft)", background: "var(--sheet)" }}
       >
         <div>
