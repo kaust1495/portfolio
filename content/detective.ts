@@ -22,6 +22,8 @@ export type DebatePosition = {
 export type DetectiveProduct = {
   id: string;
   name: string;
+  category: string;
+  color: string;
   hint: string;
   facts: DetectiveFact[];
   debate: {
@@ -49,6 +51,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "duolingo",
     name: "Duolingo",
+    category: "Consumer app · Global",
+    color: "#58a700",
     hint: "Language-learning app built around streaks and gamified lessons.",
     facts: [
       {
@@ -95,6 +99,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "notion",
     name: "Notion",
+    category: "Productivity SaaS · Global",
+    color: "#45413e",
     hint: "All-in-one workspace: docs, databases, projects and wikis.",
     facts: [
       {
@@ -136,6 +142,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "figma",
     name: "Figma",
+    category: "Design tooling · Global",
+    color: "#a259ff",
     hint: "Collaborative interface-design tool that runs in the browser.",
     facts: [
       {
@@ -148,13 +156,13 @@ export const detectiveProducts: DetectiveProduct[] = [
       {
         question: "What does the free Starter plan limit you to?",
         options: [
-          "A single team with one folder and 3 files",
+          "One folder, holding 3 files per product type",
           "View-only access to other people's files",
           "A watermark on every export",
           "Seven days of editing, then read-only",
         ],
         answer: 0,
-        why: "Figma's help centre describes Starter as a free plan with one team, one folder and 3 files.",
+        why: "Figma's help centre: Starter teams get one folder, holding up to 3 Figma Design, 3 FigJam and 3 Slides files. Drafts outside the folder stay unlimited.",
         source: "https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview",
       },
     ],
@@ -182,6 +190,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "zerodha",
     name: "Zerodha",
+    category: "Fintech · India",
+    color: "#387ed1",
     hint: "Indian discount stockbroker known for flat, transparent pricing.",
     facts: [
       {
@@ -200,7 +210,7 @@ export const detectiveProducts: DetectiveProduct[] = [
           "Nothing - all trading is free",
         ],
         answer: 0,
-        why: "The pricing page lists flat ₹20 or 0.03% (whichever is lower) per executed order on intraday and F&O.",
+        why: "The pricing page lists flat ₹20 or 0.03% (whichever is lower) per executed order on intraday and futures; options are a flat ₹20.",
         source: "https://zerodha.com/pricing",
       },
     ],
@@ -228,21 +238,23 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "spotify",
     name: "Spotify",
+    category: "Consumer streaming · Global",
+    color: "#1db954",
     hint: "Music and podcast streaming with a free ad-supported tier.",
     facts: [
       {
         question: "What does Spotify's free tier cost the listener?",
         options: ["Nothing - it is ad-supported", "Half the Premium price", "Free for students only", "One rupee for the first year"],
         answer: 0,
-        why: "Spotify offers free listening on mobile, funded by ads.",
-        source: "https://www.spotify.com/free/",
+        why: "Spotify's support pages: basic functions such as playing music are totally free; Premium is the paid upgrade.",
+        source: "https://support.spotify.com/us/article/what-is-spotify/",
       },
       {
         question: "If free listeners don't pay Spotify, who does?",
         options: ["Advertisers", "The artists", "Phone manufacturers", "Governments, via cultural grants"],
         answer: 0,
-        why: "The free tier is ad-supported: advertisers fund free listening.",
-        source: "https://www.spotify.com/free/",
+        why: "Spotify's basic tier is ad-supported and entirely free; advertisers fund free listening (per Android Authority's Spotify explainer).",
+        source: "https://www.androidauthority.com/what-is-spotify-1129032/",
       },
     ],
     debate: {
@@ -269,6 +281,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "slack",
     name: "Slack",
+    category: "Workplace SaaS · Global",
+    color: "#4a154b",
     hint: "Channel-based workplace messaging owned by Salesforce.",
     facts: [
       {
@@ -310,6 +324,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "cred",
     name: "CRED",
+    category: "Fintech · India",
+    color: "#1a1a1a",
     hint: "Members-only Indian app that rewards credit card bill payments.",
     facts: [
       {
@@ -356,6 +372,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "zepto",
     name: "Zepto",
+    category: "Quick commerce · India",
+    color: "#7b2ff7",
     hint: "Indian quick-commerce app delivering groceries and essentials in minutes.",
     facts: [
       {
@@ -402,6 +420,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "swiggy",
     name: "Swiggy",
+    category: "Food delivery · India",
+    color: "#fc8019",
     hint: "Indian food-delivery giant that also runs quick-commerce groceries.",
     facts: [
       {
@@ -448,6 +468,8 @@ export const detectiveProducts: DetectiveProduct[] = [
   {
     id: "nykaa",
     name: "Nykaa",
+    category: "Beauty retail · India",
+    color: "#e80071",
     hint: "Indian beauty and personal-care retailer, online and in stores.",
     facts: [
       {
@@ -459,7 +481,7 @@ export const detectiveProducts: DetectiveProduct[] = [
           "Sportswear",
         ],
         answer: 0,
-        why: "Nykaa describes itself as an omnichannel beauty destination with 2,400+ brands.",
+        why: "Nykaa describes itself as India's leading beauty and lifestyle company, carrying 4,000+ genuine brands.",
         source: "https://www.nykaa.com/who_are_we",
       },
       {
@@ -471,7 +493,7 @@ export const detectiveProducts: DetectiveProduct[] = [
           "Wholesale to salons only",
         ],
         answer: 0,
-        why: "Nykaa calls itself an omnichannel beauty destination.",
+        why: "Nykaa's own page describes a seamless blend of online experiences and 276+ offline beauty destinations.",
         source: "https://www.nykaa.com/who_are_we",
       },
     ],
