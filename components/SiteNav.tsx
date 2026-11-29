@@ -8,6 +8,7 @@ import { ThemeSwitch } from "./ThemeSwitch";
 
 const destinations = [
   { href: "/work", label: "Work" },
+  { href: "/playground", label: "Playground" },
   { href: "/about", label: "About" },
 ];
 
