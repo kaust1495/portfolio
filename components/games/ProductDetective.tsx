@@ -224,7 +224,7 @@ export function ProductDetective() {
                 </p>
               </div>
               {stage === "fact" && (
-                <p className="ml-auto shrink-0 font-mono text-xs" style={{ color: "var(--muted)" }}>
+                <p className="ml-auto hidden shrink-0 font-mono text-xs sm:block" style={{ color: "var(--muted)" }}>
                   facts {factsRight}/{factsTotal}
                 </p>
               )}
