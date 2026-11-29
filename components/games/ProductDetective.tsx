@@ -201,7 +201,7 @@ export function ProductDetective() {
                   </span>
                   {i < STAGES.length - 1 && (
                     <span aria-hidden="true" style={{ color: "var(--rule-soft)" }}>
-                      &rarr;
+                      →
                     </span>
                   )}
                 </li>
@@ -322,7 +322,7 @@ export function ProductDetective() {
                         className="mt-2 inline-block font-mono text-xs underline underline-offset-4"
                         style={{ color: "var(--muted)" }}
                       >
-                        source &nearr;
+                        source ↗
                       </a>
                     </div>
                     <button onClick={nextFact} className="btn btn--primary btn--sm shrink-0">
@@ -439,7 +439,7 @@ export function ProductDetective() {
                             className="font-mono text-xs underline underline-offset-4"
                             style={{ color: "var(--muted)" }}
                           >
-                            source &nearr;
+                            source ↗
                           </a>
                         </li>
                       ))}
