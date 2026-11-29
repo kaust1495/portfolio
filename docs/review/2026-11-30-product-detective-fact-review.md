@@ -29,3 +29,23 @@ Time-sensitive notes:
 - Figma Starter limits and Nykaa's brand/store counts are the most likely to drift; both now reflect the live pages as of today.
 - Pricing facts (Notion $10, Zerodha ₹20, Slack limits) matched their live pricing pages today.
 - Debate rounds reference real product lines (Duolingo Music/Maths/Chess, Notion Calendar/Mail/Sites/Forms, Figma Slides/Buzz/Sites/Dev Mode, Swiggy Instamart, Nykaa house brands) as context only; they assert no numbers.
+
+## Second pass (2026-11-30, after direction review): facts moved from plan/pricing recall to user/problem context
+
+Direction: a product teardown should not be mostly plan-price recall. Facts stay sourced and verifiable, but now ground who uses the product and what problem it solves; debates centre user problems and prioritisation. Nine fact questions replaced across six products, each re-verified against a live source today:
+
+| Product | New fact question | Source (fetched live) | Verdict |
+|---------|-------------------|-----------------------|---------|
+| Duolingo | How Duolingo pitches learning: quick, bite-sized, game-like lessons | duolingo.com | VERIFIED, page: "free. fun. effective... quick, bite-sized lessons... game-like features". |
+| Duolingo | Beyond languages it now teaches chess | duolingo.com | VERIFIED, page title: "learn languages, chess, and more". |
+| Notion | Pitch: a shared brain for your team | notion.com | VERIFIED, page: "A shared brain for your team and agents". |
+| Notion | Free plan positioned for individuals | notion.com/pricing | VERIFIED, exact: "For individuals to organize personal projects and life". |
+| Figma | Core pitch: collaborative canvas, teammates together | figma.com | VERIFIED, page: "The collaborative canvas for design, code, and AI". |
+| Zerodha | Mission: break cost, support and technology barriers | zerodha.com/about | VERIFIED, about page states this with the 15 Aug 2010 start date. |
+| Spotify | Free listeners trade ads for free music | androidauthority.com/what-is-spotify-1129032 | VERIFIED (secondary, same explainer as the advertisers fact; first-party pages are JS-walled). |
+| Slack | Communication organised in channels | slack.com | VERIFIED, homepage: teams "build together in channels". |
+| Slack | Free workspaces keep 90 days of history (reframed as user consequence) | slack.com/pricing | VERIFIED, unchanged source. |
+
+Kept as-is (already user/positioning/scope grounded): CRED (members-only club, 750+ bar), Zepto (groceries in minutes, 2,00,000+ products), Swiggy (food+groceries, Instamart), Nykaa (beauty, online+offline), Figma Starter limits (the one retained plan-limits fact, rewritten this morning), Zerodha ₹0 delivery (the pricing fact that IS the product's disruption).
+
+Debate rounds reframed to user problems and prioritisation ("Which learner problem first?", "Which user should Figma serve next?", "Who should Zerodha build for?"). Positions remain labelled judgement calls with trade-offs; none scored, none attributed to the owner; no new unsourced factual claims introduced.
