@@ -9,6 +9,16 @@
  * The scenario situations are original design material, not claims
  * about what real companies did. Choices are possible approaches with
  * trade-offs, not attributed opinions.
+ *
+ * Model assumptions (a simplified, deterministic teaching model - not a
+ * forecast of any real business):
+ *   - infrastructure costs $2 per customer per month, plus a base bill;
+ *   - salaries are fixed; each teammate supports ~400 customers well,
+ *     so support cost arrives as a hiring step, not a per-customer fee;
+ *   - there is no single "unit cost": unit economics below are reported
+ *     as marginal cost, fixed costs, contribution and break-even;
+ *   - signups and churn are deterministic given the choices; no
+ *     investors, no taxes, no surprises beyond the cards.
  * ------------------------------------------------------------------ */
 
 export type BizEffect = {
@@ -104,9 +114,32 @@ export function monthlyBurn(s: BizState): number {
   return Math.max(0, costs - revenue);
 }
 
-// Per-customer monthly cost: what one more customer costs to serve.
-export function unitCost(s: BizState): number {
-  return INFRA_PER_CUSTOMER + SALARY / SUPPORT_CAPACITY;
+// Marginal monthly cost of one more customer (infrastructure only;
+// support arrives as a hiring step, not a per-customer fee).
+export function marginalCost(): number {
+  return INFRA_PER_CUSTOMER;
+}
+
+// Fixed monthly costs: salaries, base infrastructure, and committed
+// monthly modifiers (marketing, deals). Does not scale with customers.
+export function fixedMonthly(s: BizState): number {
+  return (
+    s.staff * SALARY +
+    INFRA_BASE -
+    s.mods.reduce((sum, m) => sum + Math.min(0, m.monthlyCash), 0)
+  );
+}
+
+// What one customer contributes toward fixed costs each month.
+export function contributionPerCustomer(s: BizState): number {
+  return s.price - INFRA_PER_CUSTOMER;
+}
+
+// Customers needed for revenue to cover marginal + fixed costs.
+export function breakEvenCustomers(s: BizState): number {
+  const c = contributionPerCustomer(s);
+  if (c <= 0) return Infinity;
+  return Math.ceil(fixedMonthly(s) / c);
 }
 
 export function initialState(): BizState {
@@ -120,7 +153,7 @@ export const FIRST_SCENARIO: Scenario = {
   title: "The competitor launch",
   theme: "competitor",
   situation:
-    "Month one. A funded competitor just launched at $12 a month. Your 500 customers pay $25. Serving one customer costs you about $13 a month in infra and support. Users are asking whether you will match.",
+    "Month one. A funded competitor just launched at $12 a month - half your price. Users are asking whether you will match. Your fixed costs are almost all salaries; each extra customer costs only a little infrastructure to serve. The board above shows the live numbers, including the break-even point at your current price.",
   choices: [
     {
       id: "hold",
@@ -135,7 +168,7 @@ export const FIRST_SCENARIO: Scenario = {
       pitch: "Possible approach: stop the bleeding now and win on volume.",
       tags: ["reckless", "discount", "below-cost"],
       effects: [
-        { text: "Price cut to $12 - below the ~$13 it costs to serve each customer.", price: 12 },
+        { text: "Price cut to $12. Watch the break-even line jump: each customer now contributes far less toward fixed costs.", price: 12 },
         { text: "Switchers and deal-hunters arrive: +150 customers.", customers: 150 },
         { text: "The low price keeps pulling deal-hunters: +25 signups a month.", monthlySignups: 25 },
         { text: "The price war poaches wavering users: +1 churn point.", churnPct: 1 },
@@ -312,7 +345,7 @@ export const SCENARIO_POOL: Scenario[] = [
     title: "The anchor customer",
     theme: "cash",
     situation:
-      "Your largest customer pays $2,000 a month - about a sixth of revenue. Their renewal is due, and procurement wants 40% off.",
+      "One of your largest customers pays $2,000 a month. Their renewal is due, and procurement wants 40% off.",
     choices: [
       {
         id: "give-discount",
@@ -905,6 +938,27 @@ export function endingFor(state: BizState, failed: "cash" | "morale" | null, dec
   };
 }
 
+// Short human-readable forecast of a choice's declared effects, shown on
+// the card before the player commits. Only restates declared effects -
+// the monthly tick's consequences stay for the player to reason about.
+export function forecastChoice(choice: BizChoice): string[] {
+  const out: string[] = [];
+  for (const fx of choice.effects) {
+    const parts: string[] = [];
+    if (fx.cash) parts.push(`${fx.cash > 0 ? "+" : "-"}$${Math.abs(fx.cash).toLocaleString()} now`);
+    if (fx.monthlyCash) parts.push(`${fx.monthlyCash > 0 ? "+" : "-"}$${Math.abs(fx.monthlyCash).toLocaleString()}/month`);
+    if (fx.customers) parts.push(`${fx.customers > 0 ? "+" : ""}${fx.customers} customers`);
+    if (fx.price) parts.push(`price becomes $${fx.price}`);
+    if (fx.priceDelta) parts.push(`price ${fx.priceDelta > 0 ? "+" : "-"}$${Math.abs(fx.priceDelta)}`);
+    if (fx.staff) parts.push(`${fx.staff > 0 ? "+" : ""}${fx.staff} teammate${fx.staff === 1 ? "" : "s"}`);
+    if (fx.morale) parts.push(`morale ${fx.morale > 0 ? "+" : ""}${fx.morale}`);
+    if (fx.monthlySignups) parts.push(`${fx.monthlySignups > 0 ? "+" : ""}${fx.monthlySignups} signups/mo`);
+    if (fx.churnPct) parts.push(`churn ${fx.churnPct > 0 ? "+" : ""}${fx.churnPct} pts`);
+    if (parts.length) out.push(parts.join(", "));
+  }
+  return out;
+}
+
 export const keepAliveCopy = {
   intro:
     "Twelve months of running a small SaaS. Every month brings one decision; every dollar that moves shows up in the ledger. There is no single right answer - only consequences you can trace.",
@@ -913,4 +967,6 @@ export const keepAliveCopy = {
     "Pick one response - each shows its trade-offs.",
     "Cash below zero or morale at zero ends the run.",
   ],
+  assumptions:
+    "A simplified, deterministic teaching model: $2 infrastructure per customer, each teammate supports about 400 customers, signups and churn follow fixed rules. Not a forecast of any real business.",
 };
