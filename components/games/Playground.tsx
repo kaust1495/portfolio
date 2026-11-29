@@ -49,7 +49,7 @@ export function Playground() {
         <ShipIt />
       )}
 
-      {/* PLC Quest: a finished game, shipped on its own site */}
+      {/* PLC Quest: a finished game on its own site */}
       <a
         href="https://plc-quest.lovable.app"
         target="_blank"
@@ -63,7 +63,7 @@ export function Playground() {
           </p>
           <p className="mt-1 font-display text-xl leading-tight">PLC Quest</p>
           <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-            A full product-life-cycle game - ideation to sunset - that I shipped separately.
+            A full product-life-cycle game - ideation to sunset.
           </p>
         </div>
         <span aria-hidden="true" className="shrink-0 font-mono text-sm" style={{ color: "var(--muted)" }}>
