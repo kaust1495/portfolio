@@ -24,13 +24,17 @@
  */
 import {
   applyChoice,
+  breakEvenCustomers,
+  contributionPerCustomer,
   dealDeck,
   endingFor,
+  fixedMonthly,
   initialState,
+  marginalCost,
   monthlyBurn,
+  mulberry32,
   supportLoad,
   tickMonth,
-  unitCost,
   START,
   MONTHS,
 } from "../content/business.ts";
@@ -51,7 +55,11 @@ function pickByTag(choices, tags) {
 
 function thoughtful(state, scenario) {
   const { choices } = scenario;
-  // Never discount below unit cost.
+  // Never take a "below-cost" option: in this model that means a price cut
+  // whose contribution per customer collapses so far below fixed costs
+  // that break-even moves out of plausible reach (e.g. matching at $12
+  // when fixed costs are salary-heavy). It is not a sub-marginal-cost
+  // test - marginal cost here is only $2 of infrastructure.
   const affordable = choices.filter((c) => !c.tags.includes("below-cost"));
   // Hire when support load is over threshold.
   if (supportLoad(state) > 1) {
@@ -139,9 +147,24 @@ function growth(state, scenario) {
   return conservative(state, scenario);
 }
 
+// Observation-only policies: no survival bar is asserted for these two.
+// Their results are reported as distributions so the game's texture is
+// visible, not tuned toward a ranking the labels cannot guarantee.
+function makeRandom(rand) {
+  return (_state, scenario) => Math.floor(rand() * scenario.choices.length);
+}
+function makeNoisyThoughtful(rand) {
+  // Thoughtful, except one randomly chosen month per run where it picks
+  // a uniformly random choice.
+  return (state, scenario, monthIdx, deviateAt) =>
+    monthIdx === deviateAt
+      ? Math.floor(rand() * scenario.choices.length)
+      : thoughtful(state, scenario);
+}
+
 /* --- one run --------------------------------------------------------- */
 
-function play(seed, policy) {
+function play(seed, policy, policyExtra) {
   const deck = dealDeck(seed);
   let state = initialState();
   const decisions = [];
@@ -149,7 +172,7 @@ function play(seed, policy) {
   let monthsPlayed = 0;
   for (let m = 0; m < MONTHS; m++) {
     const scenario = deck[m];
-    const idx = policy(state, scenario);
+    const idx = policy(state, scenario, m, policyExtra);
     const cashBefore = state.cash;
     const applied = applyChoice(state, scenario.choices[idx]);
     // Invariant (i): every choice effect that moves cash must name why.
@@ -163,6 +186,14 @@ function play(seed, policy) {
       if (line.cash && !line.text.trim()) {
         throw new Error(`tick moved cash without a visible cause in ${scenario.id}`);
       }
+    }
+    // Accounting identity: the month's cash movement equals the sum of
+    // the cash amounts on the ledger lines shown to the player.
+    const ledgerCash = [...applied.lines, ...ticked.lines].reduce((sum, l) => sum + (l.cash ?? 0), 0);
+    if (ticked.state.cash - cashBefore !== ledgerCash) {
+      throw new Error(
+        `ledger does not balance in ${scenario.id}: cash moved ${ticked.state.cash - cashBefore}, ledger says ${ledgerCash}`,
+      );
     }
     decisions.push({
       month: m + 1,
@@ -267,9 +298,63 @@ for (const scenario of SCENARIO_POOL) {
 }
 if (unpicked === 0) console.log("ok  invariant (iv): every choice is picked by some archetype");
 
-// Sanity: unit cost is below the starting price, so "below-cost" tags mean something.
-const uc = unitCost(initialState());
-console.log(`info  unit cost $${uc.toFixed(2)} vs starting price $${START.price}`);
+// Reproducibility: same seed, same deck and same outcome.
+{
+  const deckA = dealDeck(42).map((x) => x.id).join(",");
+  const deckB = dealDeck(42).map((x) => x.id).join(",");
+  if (deckA !== deckB) fail("reproducibility: dealDeck(42) differs between calls");
+  const runA = play(7, thoughtful);
+  const runB = play(7, thoughtful);
+  if (runA.state.cash !== runB.state.cash || runA.failed !== runB.failed) {
+    fail("reproducibility: play(7, thoughtful) differs between calls");
+  } else {
+    console.log("ok  reproducibility: identical seeds give identical decks and outcomes");
+  }
+}
+
+// Observations (no bar asserted): how mixed policies fare across seeds.
+{
+  const tally = {
+    random: { survive: 0, pivot: 0, failCash: 0, failMorale: 0, months: 0, cashEnd: 0 },
+    noisy: { survive: 0, pivot: 0, failCash: 0, failMorale: 0, months: 0, cashEnd: 0 },
+  };
+  const bucket = (t, r) => {
+    if (r.failed === "cash") t.failCash++;
+    else if (r.failed === "morale") t.failMorale++;
+    else if (r.ending.kind === "pivot") t.pivot++;
+    else t.survive++;
+    t.months += r.monthsPlayed;
+    t.cashEnd += r.state.cash;
+  };
+  for (const seed of SEEDS) {
+    const randA = mulberry32(seed * 1000 + 7);
+    bucket(tally.random, play(seed, makeRandom(randA)));
+    const randB = mulberry32(seed * 1000 + 13);
+    const deviateAt = Math.floor(randB() * MONTHS);
+    bucket(tally.noisy, play(seed, makeNoisyThoughtful(randB), deviateAt));
+  }
+  const fmt = (name, t) =>
+    `info  observation only (${name}): survived-strong ${t.survive}/${SEEDS.length}, ` +
+    `survived-leaner ${t.pivot}/${SEEDS.length}, failed-cash ${t.failCash}, failed-morale ${t.failMorale}; ` +
+    `avg ${(t.months / SEEDS.length).toFixed(1)} months, avg ending cash $${Math.round(t.cashEnd / SEEDS.length).toLocaleString()}`;
+  console.log(fmt("random", tally.random));
+  console.log(fmt("noisy-thoughtful", tally.noisy));
+  console.log(
+    "info  note: random surviving some seeds is expected - the starting business is profitable, " +
+      "so a year of unexamined choices can still limp home leaner; the price-war match and compounding " +
+      "spend are what actually kill. No ordering between these policies is asserted or tuned toward.",
+  );
+}
+
+// Sanity info: the starting unit economics the board displays.
+{
+  const s0 = initialState();
+  console.log(
+    `info  start economics: price $${s0.price}, marginal $${marginalCost()}, ` +
+      `fixed $${fixedMonthly(s0)}, contribution $${contributionPerCustomer(s0)}, ` +
+      `break-even ${breakEvenCustomers(s0)} customers (have ${s0.customers})`,
+  );
+}
 
 if (failures) {
   console.error(`\n${failures} fairness bar(s) failed`);
