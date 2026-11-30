@@ -14,6 +14,7 @@ import {
   forecastChoice,
   forecastMonth,
   marginalCost,
+  normalizeAllocation,
   supportLoad,
   DEFAULT_ALLOCATION,
   MONTHS,
@@ -42,16 +43,6 @@ type Stage = "idle" | "playing" | "over";
 type Phase = "event" | "focus" | "receipt";
 
 const BEST_KEY = "kia-best";
-const THEME_LABEL: Record<Scenario["theme"], string> = {
-  pricing: "Pricing",
-  hiring: "Hiring",
-  customers: "Customers",
-  cash: "Cash",
-  competitor: "Competitor",
-  product: "Product",
-  team: "Team",
-};
-
 function money(n: number): string {
   const sign = n < 0 ? "-" : "";
   return `${sign}$${Math.abs(Math.round(n)).toLocaleString()}`;
@@ -159,6 +150,13 @@ export function KeepItAlive() {
     }
   };
 
+  // Direct play: drag (or press) a focus token in the scene onto the
+  // office to send the team there; the sliders show the same nudge.
+  const nudgeFocus = (bucket: keyof Allocation) => {
+    if (phase !== "focus") return;
+    setAllocation((a) => normalizeAllocation({ ...a, [bucket]: a[bucket] + 14 }));
+  };
+
   const ending = stage === "over" ? endingFor(state, failed, decisions) : null;
   const lastMonth = failed !== null || monthIdx + 1 >= MONTHS;
   const mood = state.morale >= 60 ? "happy" : state.morale >= 35 ? "flat" : "sad";
@@ -226,21 +224,23 @@ export function KeepItAlive() {
         )}
 
         {stage === "playing" && scenario && (
-          <div ref={stageTopRef} className="flex scroll-mt-20 flex-col gap-4 lg:grid lg:grid-cols-[1.08fr_1fr] lg:gap-6">
-            {/* The world, pinned beside the controls: decide and watch in one view. */}
+          <div ref={stageTopRef} className="flex scroll-mt-20 flex-col gap-4 lg:grid lg:grid-cols-[1fr_0.92fr] lg:gap-6">
+            {/* The world is the hero: a full-height stage pinned beside the controls. */}
             <div
-              className="sticky top-[70px] z-10 -mx-1 flex flex-col gap-2 self-start px-1 pb-2"
+              className="sticky top-[64px] z-10 -mx-1 flex flex-col gap-2 self-start px-1 pb-2"
               style={{ background: "var(--sheet)" }}
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--coral-ink)" }}>
-                  Month {monthIdx + 1} of {MONTHS}
-                </p>
-                <p className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-                  {THEME_LABEL[scenario.theme]}
-                </p>
-              </div>
-              <KeepAliveScene key={runId} state={state} monthIdx={monthIdx} overloaded={supportLoad(state) > 1} theme={scenario.theme} />
+              <KeepAliveScene
+                key={runId}
+                state={state}
+                monthIdx={monthIdx}
+                overloaded={supportLoad(state) > 1}
+                theme={scenario.theme}
+                phase={phase}
+                run={lastRun}
+                allocation={allocation}
+                onNudgeFocus={nudgeFocus}
+              />
               <p className="font-mono text-[11px] leading-relaxed" style={{ color: "var(--muted)" }}>
                 {`price $${state.price}/mo · fixed ${money(fixedMonthly(state))}/mo · marginal ${money(marginalCost())}/customer · contribution ${money(contributionPerCustomer(state))}/customer · break-even ${
                   breakEvenCustomers(state) === Infinity ? "never" : `${breakEvenCustomers(state)} customers`
