@@ -7,9 +7,9 @@ import { GameShell, useBest, type GameStatus } from "./GameShell";
 const BEST_KEY = "kj-shipit-best";
 const PRACTICE_CARDS = 3;
 const PRACTICE_TIME = 8;
-const START_TIME = 4.2;
-const MIN_TIME = 1.9;
-const RAMP = 0.14;
+const START_TIME = 8;
+const MIN_TIME = 4;
+const RAMP = 0.08;
 
 function shuffle<T>(a: T[]) {
   const b = [...a];

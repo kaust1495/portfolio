@@ -65,12 +65,13 @@ export const labItems: LabItem[] = [
     ambient: true,
   },
   {
-    id: "bug-squash",
-    name: "Bug Squash",
-    blurb: "Thirty seconds. Bugs surface, you squash them, gold ones are worth five. Pure arcade, no lesson attached.",
+    id: "product-detective",
+    name: "Product Detective",
+    blurb:
+      "One real product per case. Check two sourced facts about who uses it and why, then take a position on what it should do next.",
     how:
-      "Spawn timers with a difficulty curve, a combo multiplier that decays if you miss, and best score kept in localStorage so it remembers you. Rendered in DOM rather than canvas so it's still keyboard- and screen-reader-navigable.",
-    stack: ["React", "localStorage"],
+      "Ten products, every fact re-verified against a public source with the link shown after each answer. The strategy round has no correct answer - three positions, each with its trade-off spelled out. Case-board layout, no timers.",
+    stack: ["React", "sourced facts", "no right answer"],
     tint: "tint-sage",
     glyph: "◆",
     href: "/playground",
@@ -90,13 +91,13 @@ export const labItems: LabItem[] = [
     cta: "Play",
   },
   {
-    id: "pipeline-panic",
-    name: "Pipeline Panic",
+    id: "keep-it-alive",
+    name: "Keep It Alive",
     blurb:
-      "Deploys arrive with three signals: tested or not, staging or production, work hours or off-hours. Route each one without taking prod down.",
+      "Twelve months of running a small SaaS: pricing moves, hiring calls, cash squeezes. Every dollar that moves shows up in a ledger.",
     how:
-      "The first three cards are scripted practice for Approve, Test, and Hold. After that the deploy generator deals a balanced mix of safe staging, risky production, and after-hours calls, with uptime as the health bar.",
-    stack: ["React", "guided practice", "uptime model"],
+      "A deterministic economics model with live unit economics on the board - marginal cost, fixed costs, break-even - and a fairness simulation that plays the game sixty seeded ways to prove a thoughtful strategy survives and a reckless one cannot.",
+    stack: ["React", "seeded sim", "unit economics"],
     tint: "tint-sky",
     glyph: "▣",
     href: "/playground",
