@@ -60,7 +60,7 @@ export function CommandBar() {
 
   return (
     <Command.Dialog open={open} onOpenChange={setOpen} label="Command menu" loop>
-      <Command.Input placeholder="Where to? Try “work”, “helix”, “résumé”…" />
+      <Command.Input placeholder="Where to? Try “work”, “helix”, “resume”…" />
       <Command.List>
         <Command.Empty>Nothing matches that.</Command.Empty>
 
