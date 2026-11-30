@@ -70,7 +70,7 @@ export function Home() {
               Use it live <span className="arr" aria-hidden="true">↓</span>
             </a>
             <a href={person.resumeHref} target="_blank" rel="noopener noreferrer" className="btn">
-              Résumé <span className="arr" aria-hidden="true">↗</span>
+              Resume <span className="arr" aria-hidden="true">↗</span>
             </a>
             <a href="#work" className="btn">
               Explore the map <span className="arr" aria-hidden="true">↓</span>
