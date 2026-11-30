@@ -43,7 +43,7 @@ export const destinations: Destination[] = [
   { id: "playground", label: "Playground", blurb: "Three small games.", kbd: "G", href: "/playground" },
   { id: "about", label: "About", blurb: "The non-linear route to here.", kbd: "A", href: "/about" },
   { id: "playbook", label: "Playbook", blurb: "How I think about building.", kbd: "P", href: "/about#playbook" },
-  { id: "contact", label: "Contact", blurb: "Email · LinkedIn · résumé.", kbd: "C", href: "/about#contact" },
+  { id: "contact", label: "Contact", blurb: "Email · LinkedIn · resume.", kbd: "C", href: "/about#contact" },
 ];
 
 export const now = {
@@ -226,7 +226,7 @@ export const contact = {
     { label: "Email", value: person.email, href: `mailto:${person.email}` },
     { label: "LinkedIn", value: "in/kaustubh-jain", href: person.linkedin },
     { label: "GitHub", value: "@kaust1495", href: github },
-    { label: "Résumé", value: "PDF ↗", href: person.resumeHref },
+    { label: "Resume", value: "PDF ↗", href: person.resumeHref },
   ],
 };
 
@@ -236,7 +236,7 @@ export const externalLinks = [
   { label: "GitHub", href: github },
   { label: "FirstStep Legal AI (live project)", href: firstStep },
   { label: "Email Kaustubh", href: `mailto:${person.email}` },
-  { label: "Download résumé (PDF)", href: person.resumeHref },
+  { label: "Download resume (PDF)", href: person.resumeHref },
 ];
 
 export const marqueeWords = [
