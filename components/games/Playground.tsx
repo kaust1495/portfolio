@@ -5,17 +5,19 @@ import Link from "next/link";
 import { ShipIt } from "./ShipIt";
 import { PipelinePanic } from "./PipelinePanic";
 import { BugSquash } from "./BugSquash";
+import { ProductDetective } from "./ProductDetective";
 
-type Tab = "bug-squash" | "ship-it" | "pipeline-panic";
+type Tab = "detective" | "bug-squash" | "ship-it" | "pipeline-panic";
 
 const tabs: { id: Tab; label: string; blurb: string }[] = [
+  { id: "detective", label: "Product Detective", blurb: "One real product. Check the facts, then take a position." },
   { id: "bug-squash", label: "Bug Squash", blurb: "Thirty seconds. Tap the bugs before they escape." },
   { id: "ship-it", label: "Ship It", blurb: "Call features ship, defer, or cut. First three are practice." },
   { id: "pipeline-panic", label: "Pipeline Panic", blurb: "Route each deploy. The first three teach the rules." },
 ];
 
 export function Playground() {
-  const [tab, setTab] = useState<Tab>("bug-squash");
+  const [tab, setTab] = useState<Tab>("detective");
 
   return (
     <div>
@@ -42,7 +44,15 @@ export function Playground() {
         {tabs.find((t) => t.id === tab)?.blurb}
       </p>
 
-      {tab === "bug-squash" ? <BugSquash /> : tab === "ship-it" ? <ShipIt /> : <PipelinePanic />}
+      {tab === "detective" ? (
+        <ProductDetective />
+      ) : tab === "bug-squash" ? (
+        <BugSquash />
+      ) : tab === "ship-it" ? (
+        <ShipIt />
+      ) : (
+        <PipelinePanic />
+      )}
     </div>
   );
 }
