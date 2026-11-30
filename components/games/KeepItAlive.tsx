@@ -240,7 +240,7 @@ export function KeepItAlive() {
                   {THEME_LABEL[scenario.theme]}
                 </p>
               </div>
-              <KeepAliveScene key={runId} state={state} monthIdx={monthIdx} overloaded={supportLoad(state) > 1} />
+              <KeepAliveScene key={runId} state={state} monthIdx={monthIdx} overloaded={supportLoad(state) > 1} theme={scenario.theme} />
               <p className="font-mono text-[11px] leading-relaxed" style={{ color: "var(--muted)" }}>
                 {`price $${state.price}/mo · fixed ${money(fixedMonthly(state))}/mo · marginal ${money(marginalCost())}/customer · contribution ${money(contributionPerCustomer(state))}/customer · break-even ${
                   breakEvenCustomers(state) === Infinity ? "never" : `${breakEvenCustomers(state)} customers`
