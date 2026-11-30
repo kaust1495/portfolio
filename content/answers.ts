@@ -101,10 +101,10 @@ export const answers: Answer[] = [
   {
     id: "resume",
     match: ["resume", "cv", "download", "pdf"],
-    question: "Can I see your résumé?",
+    question: "Can I see your resume?",
     suggest: true,
     answer: "Yes — one page, PDF.",
-    link: { label: "Download the résumé", href: "/kaustubh-jain-resume.pdf" },
+    link: { label: "Download the resume", href: "/kaustubh-jain-resume.pdf" },
   },
   {
     id: "contact",
