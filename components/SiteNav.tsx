@@ -117,7 +117,7 @@ export function SiteNav() {
             ))}
           </div>
 
-          {/* Résumé is a visible pill at every width (BUILD-PLAN 0.3) */}
+          {/* Resume is a visible pill at every width (BUILD-PLAN 0.3) */}
           <a
             href={person.resumeHref}
             target="_blank"
@@ -125,7 +125,7 @@ export function SiteNav() {
             className="btn btn--sm"
             data-doodle="one page. no fluff."
           >
-            Résumé<span aria-hidden="true"> ↗</span>
+            Resume<span aria-hidden="true"> ↗</span>
           </a>
 
           <ThemeSwitch />
@@ -195,7 +195,7 @@ export function SiteNav() {
                 className="flex items-center justify-between text-lg"
                 style={{ minHeight: 56, color: "var(--ink)" }}
               >
-                Résumé
+                Resume
                 <span aria-hidden="true" style={{ color: "var(--faint)" }}>↗</span>
               </a>
             </li>
