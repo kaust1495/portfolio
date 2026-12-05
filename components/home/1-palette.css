@@ -1,0 +1,99 @@
+/* A richer palette: six accents, one per section, same calm base.
+ * Each section sets --sec; the existing amber tokens follow it, so every
+ * panel, dial, button and label inside picks up that section's colour. */
+:root {
+  --sec: #ffb000; --sec-ink: #ffd073; --on-sec: #1a120d;
+  --k-teal: #35c4b4; --k-teal-ink: #86e3d8;
+  --k-violet: #8b8cff; --k-violet-ink: #b9baff;
+  --k-rose: #ff7a6b; --k-rose-ink: #ffb0a5;
+  --k-leaf: #5fcf8e; --k-leaf-ink: #a3e8bf;
+  --k-gold: #ffb000; --k-gold-ink: #ffd073;
+  --k-sky: #5aaeff; --k-sky-ink: #a6d3ff;
+  --on-k: #12100d;
+}
+:root[data-theme="light"] {
+  --k-teal: #14857a; --k-teal-ink: #0f6b62;
+  --k-violet: #5b4fd6; --k-violet-ink: #4a3fb8;
+  --k-rose: #d4442f; --k-rose-ink: #a83322;
+  --k-leaf: #2f8a58; --k-leaf-ink: #236b43;
+  --k-gold: #c47f00; --k-gold-ink: #8f5c00;
+  --k-sky: #1f6fc9; --k-sky-ink: #17559c;
+  --on-k: #ffffff;
+}
+#bench, .pg--runway { --sec: var(--k-teal); --sec-ink: var(--k-teal-ink); }
+#game, .pg--orbit { --sec: var(--k-violet); --sec-ink: var(--k-violet-ink); }
+#live, .pg--roadmap, .titlecard { --sec: var(--k-rose); --sec-ink: var(--k-rose-ink); }
+#walk { --sec: var(--k-leaf); --sec-ink: var(--k-leaf-ink); }
+#work, .pg--price { --sec: var(--k-gold); --sec-ink: var(--k-gold-ink); }
+#corners, #recent { --sec: var(--k-sky); --sec-ink: var(--k-sky-ink); }
+
+#bench, #game, #live, #walk, #work, #corners, #recent, .titlecard, .pg {
+  --amber: var(--sec);
+  --amber-ink: var(--sec-ink);
+  --amber-deep: var(--on-k);
+  --amber-soft: color-mix(in srgb, var(--sec) 13%, transparent);
+  --amber-softer: color-mix(in srgb, var(--sec) 7%, transparent);
+  --cube-top: color-mix(in srgb, var(--sec) 82%, white);
+  --cube-left: color-mix(in srgb, var(--sec) 72%, black);
+  --cube-right: color-mix(in srgb, var(--sec) 52%, black);
+}
+.pg .btn--primary, #bench .btn--primary, #game .btn--primary, #work .btn--primary { background: var(--sec); color: var(--on-k); border-color: var(--sec); }
+
+/* labels get a coloured tick */
+#bench .label, #game .label, #live .label, #walk .label, #work .label, #corners .label, #recent .label {
+  color: var(--sec-ink); display: inline-flex; align-items: center; gap: 8px;
+}
+#bench .label::before, #game .label::before, #live .label::before, #walk .label::before, #work .label::before, #corners .label::before, #recent .label::before {
+  content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--sec);
+}
+
+/* hero: slow drifting colour, gradient rule under the name */
+.titlecard { position: relative; isolation: isolate; }
+.titlecard::after {
+  content: ""; position: absolute; inset: -40px -10px auto auto; width: 70%; height: 420px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(260px 200px at 25% 35%, color-mix(in srgb, var(--k-violet) 38%, transparent), transparent 70%),
+    radial-gradient(240px 190px at 62% 25%, color-mix(in srgb, var(--k-teal) 34%, transparent), transparent 70%),
+    radial-gradient(260px 200px at 82% 65%, color-mix(in srgb, var(--k-rose) 34%, transparent), transparent 70%),
+    radial-gradient(220px 180px at 45% 78%, color-mix(in srgb, var(--k-gold) 30%, transparent), transparent 70%);
+  filter: blur(28px); animation: kj-drift 18s ease-in-out infinite alternate;
+}
+.titlecard h1.display { position: relative; padding-bottom: 14px; }
+.titlecard h1.display::after {
+  content: ""; position: absolute; left: 2px; bottom: 0; width: 132px; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--k-rose), var(--k-gold), var(--k-leaf), var(--k-teal), var(--k-violet), var(--k-rose)); background-size: 200% 100%;
+  animation: kj-sweep 6s linear infinite;
+}
+@keyframes kj-drift { from { transform: translate3d(-14px, 0, 0) scale(1); } to { transform: translate3d(18px, 16px, 0) scale(1.08); } }
+@keyframes kj-sweep { to { background-position: 200% 0; } }
+
+/* receipts: a coloured dot each */
+.receipts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--k-gold); }
+.receipts span:nth-child(1)::before { background: var(--k-teal); }
+.receipts span:nth-child(2)::before { background: var(--k-violet); }
+.receipts span:nth-child(3)::before { background: var(--k-rose); }
+.receipts span:nth-child(4)::before { background: var(--k-leaf); }
+.receipts span:nth-child(5)::before { background: var(--k-gold); }
+.receipts span:nth-child(6)::before { background: var(--k-sky); }
+
+/* corners: each card its own colour */
+.corner:nth-child(1) { --sec: var(--k-teal); --sec-ink: var(--k-teal-ink); }
+.corner:nth-child(2) { --sec: var(--k-rose); --sec-ink: var(--k-rose-ink); }
+.corner:nth-child(3) { --sec: var(--k-violet); --sec-ink: var(--k-violet-ink); }
+.corner { border-top: 3px solid var(--sec); }
+.corner:hover { border-color: var(--sec); }
+.corner b span { color: var(--sec-ink); }
+
+/* quest strip dots take the section colours */
+.quest-list li:nth-child(1).is-done .quest-dot { background: var(--k-teal); border-color: var(--k-teal); }
+.quest-list li:nth-child(2).is-done .quest-dot { background: var(--k-gold); border-color: var(--k-gold); }
+.quest-list li:nth-child(3).is-done .quest-dot { background: var(--k-violet); border-color: var(--k-violet); }
+.quest-list li.is-done .quest-dot { color: var(--on-k); }
+
+/* playground tabs */
+.pg .chip--tab[aria-pressed="true"] { border-color: var(--sec); }
+
+@media (prefers-reduced-motion: reduce) {
+  .titlecard::after, .titlecard h1.display::after { animation: none; }
+}
+@media (max-width: 760px) { .titlecard::after { width: 100%; height: 300px; opacity: .8; } }
