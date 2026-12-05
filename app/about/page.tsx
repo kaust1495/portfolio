@@ -17,7 +17,7 @@ export default function AboutPage() {
 
       {/* Intro */}
       <FadeIn>
-        <div className="grid gap-8 sm:grid-cols-[1fr_180px] sm:items-start">
+        <div className="about-intro grid gap-8 sm:grid-cols-[1fr_180px] sm:items-start">
           <div>
             <p className="label">About</p>
             <h1 className="display mt-3 text-[clamp(2rem,5vw,3.2rem)]">The route here wasn&rsquo;t a straight line.</h1>

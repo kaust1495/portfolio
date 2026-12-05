@@ -3,7 +3,12 @@ import { hero, person } from "@/content/profile";
 import { FadeIn } from "@/components/FadeIn";
 import { NowStrip } from "./NowStrip";
 import { RecentBuilds } from "./RecentBuilds";
-import { WorkMap } from "./WorkMap";
+import { Bench } from "./Bench";
+import { Workplane } from "./Workplane";
+import { Quest } from "./Quest";
+import { OrbitFit } from "@/components/games/OrbitFit";
+import "./bench.css";
+import "./palette.css";
 import { LiveWindow } from "./LiveWindow";
 import { WalkTour } from "./WalkTour";
 
@@ -27,7 +32,7 @@ export function Home() {
   return (
     <div className="pb-32 md:pb-24">
       {/* ── The ten-second pitch ─────────────────────────────── */}
-      <section className="titlecard wrap">
+      <section className="titlecard wrap workplane-bg-soft">
         <div className="titlecard-meta rise">
           <span>KJ · use the work</span>
           <span>Selected work · 2024–2026</span>
@@ -72,8 +77,8 @@ export function Home() {
             <a href={person.resumeHref} target="_blank" rel="noopener noreferrer" className="btn">
               Resume <span className="arr" aria-hidden="true">↗</span>
             </a>
-            <a href="#work" className="btn">
-              Explore the map <span className="arr" aria-hidden="true">↓</span>
+            <a href="#bench" className="btn">
+              Try the bench <span className="arr" aria-hidden="true">↓</span>
             </a>
           </div>
 
@@ -94,6 +99,43 @@ export function Home() {
           </div>
         </FadeIn>
       </div>
+
+      <div className="wrap mt-8"><Quest /></div>
+
+      {/* ── Bench: two hands-on simulations ──────────────────── */}
+      <section className="wrap mt-14 scroll-mt-20" id="bench">
+        <FadeIn>
+          <p className="label">The bench</p>
+          <h2 className="h2 mt-1.5">
+            Don&rsquo;t read about how I think. <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>Turn the dials.</em>
+          </h2>
+          <p className="mt-3 max-w-[56ch]" style={{ color: "var(--muted)" }}>
+            Every build is a trade between scope, speed and polish. Move one
+            and the others give way. A small model, so you can feel it.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.06}>
+          <div className="mt-6"><Bench /></div>
+        </FadeIn>
+      </section>
+
+      {/* ── A first game, easy on purpose ───────────────────── */}
+      <section className="wrap mt-12 scroll-mt-20" id="game">
+        <FadeIn>
+          <p className="label">A game to start with</p>
+          <h2 className="h2 mt-1.5">
+            One dial. No timer. <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>Fit the orbit to the user.</em>
+          </h2>
+          <p className="mt-3 max-w-[56ch]" style={{ color: "var(--muted)" }}>
+            The gentlest game here. Pick who you serve, then size the build to
+            match. Three short missions. More games, with more edge, live in the{" "}
+            <Link href="/playground" className="link">playground</Link>.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.06}>
+          <div className="mt-6"><OrbitFit /></div>
+        </FadeIn>
+      </section>
 
       {/* ── The product, running in the page ─────────────────── */}
       <section className="wrap mt-12 scroll-mt-20" id="live">
@@ -133,23 +175,20 @@ export function Home() {
         </FadeIn>
       </section>
 
-      {/* ── The map: the discovery layer ───────────────────── */}
+      {/* ── The workplane: the four projects as parts ───────── */}
       <section className="wrap mt-12 scroll-mt-20" id="work">
         <FadeIn>
-          <p className="label">The map</p>
+          <p className="label">The workplane</p>
           <h2 className="h2 mt-1.5">
-            Four projects. <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>One system.</em>
+            Four projects. <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>Move them around.</em>
           </h2>
           <p className="mt-3 max-w-[56ch]" style={{ color: "var(--muted)" }}>
-            Positioned by the lifecycle stage each one proves and who the work
-            serves. The threads between them are the principles the chapters
-            are built on.
+            Each part is something I shipped, set in its lifecycle slot from
+            Define to Grow. Drag one, pick one, read what it proves.
           </p>
         </FadeIn>
         <FadeIn delay={0.06}>
-          <div className="mt-6">
-            <WorkMap />
-          </div>
+          <div className="mt-6"><Workplane /></div>
         </FadeIn>
       </section>
 
@@ -177,13 +216,41 @@ export function Home() {
         </FadeIn>
       </div>
 
+      {/* ── Learning corners I love ─────────────────────────── */}
+      <section className="wrap mt-14 scroll-mt-20" id="corners">
+        <FadeIn>
+          <p className="label">Learning corners I love</p>
+          <h2 className="h2 mt-1.5">
+            Where I go to <em style={{ color: "var(--amber-ink)", fontStyle: "italic" }}>play and learn.</em>
+          </h2>
+          <p className="mt-3 max-w-[56ch]" style={{ color: "var(--muted)" }}>
+            Three free sites that taught me by letting me touch things. They
+            shaped how I build here. Their work stays theirs, so these are links only.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.06}>
+          <div className="corners mt-6">
+            {[
+              { n: "Javalab", d: "Physics and maths you can poke at, from a Korean teacher.", h: "https://javalab.org/" },
+              { n: "Camera simulator", d: "Learn aperture, shutter and ISO by moving the dials.", h: "https://photographyicon.com/camera-simulator/" },
+              { n: "Tinkercad", d: "Build circuits and 3D models in the browser.", h: "https://www.tinkercad.com/" },
+            ].map((c) => (
+              <a key={c.n} href={c.h} target="_blank" rel="noopener noreferrer" className="corner">
+                <b>{c.n} <span aria-hidden="true">↗</span></b>
+                <span>{c.d}</span>
+              </a>
+            ))}
+          </div>
+        </FadeIn>
+      </section>
+
       {/* ── Elsewhere: extras, demoted but kept ──────────────── */}
       <section className="wrap mt-14">
         <FadeIn>
           <p className="label">Elsewhere</p>
           <div className="elsewhere mt-3">
             <Link href="/lab" className="link">The lab — how this site is built</Link>
-            <Link href="/playground" className="link">The playground — three small games</Link>
+            <Link href="/playground" className="link">The playground — founder games and more</Link>
           </div>
         </FadeIn>
       </section>

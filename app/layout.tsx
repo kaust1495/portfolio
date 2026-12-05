@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono } from "next/font/google";
 import { person, github } from "@/content/profile";
+import "@/components/home/palette.css";
 import { siteTitle, siteDescription } from "@/lib/seo";
 import { CommandBar } from "@/components/CommandBar";
 import { SiteNav } from "@/components/SiteNav";

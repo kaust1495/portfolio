@@ -40,7 +40,7 @@ export type Destination = {
 export const destinations: Destination[] = [
   { id: "work", label: "Work", blurb: "Four builds, four turning points.", kbd: "W", href: "/work", featured: true },
   { id: "lab", label: "Lab", blurb: "Seven things I built for this site.", kbd: "L", href: "/lab" },
-  { id: "playground", label: "Playground", blurb: "Three small games.", kbd: "G", href: "/playground" },
+  { id: "playground", label: "Playground", blurb: "Founder and product games.", kbd: "G", href: "/playground" },
   { id: "about", label: "About", blurb: "The non-linear route to here.", kbd: "A", href: "/about" },
   { id: "playbook", label: "Playbook", blurb: "How I think about building.", kbd: "P", href: "/about#playbook" },
   { id: "contact", label: "Contact", blurb: "Email · LinkedIn · resume.", kbd: "C", href: "/about#contact" },

@@ -1,0 +1,9 @@
+.axis { font-family: var(--mono); font-size: 10px; fill: var(--faint); }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quad-cell { text-align: left; min-height: 120px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink-2); cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: border-color .15s, background .15s; }
+.quad-cell:hover:not(:disabled) { border-color: var(--amber); background: var(--amber-softer); }
+.quad-cell:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.quad-cell b { color: var(--ink); font-family: var(--mono); font-size: .85rem; }
+.quad-cell small { color: var(--faint); font-family: var(--mono); font-size: .68rem; }
+.quad-cell ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.quad-cell li { font-size: .78rem; color: var(--amber-ink); border-left: 2px solid var(--amber); padding-left: 6px; line-height: 1.25; }

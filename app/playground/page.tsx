@@ -7,7 +7,7 @@ export const metadata: Metadata = routeMetadata({
   path: "/playground",
   title: "Playground",
   description:
-    "Three small games about making product calls under pressure - Bug Squash, Ship It, and Pipeline Panic. Built by Kaustubh Jain.",
+    "Small games about product and founder calls - Orbit Fit, Price Point, Runway Run, Roadmap Squeeze, plus Bug Squash, Ship It and Pipeline Panic. Easy to start, built by Kaustubh Jain.",
 });
 
 export default function PlaygroundPage() {

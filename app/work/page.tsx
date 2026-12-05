@@ -23,7 +23,7 @@ export default function WorkPage() {
         </p>
       </FadeIn>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+      <div className="work-grid mt-12 grid gap-4 sm:grid-cols-2">
         {caseStudies.map((c, idx) => (
           <FadeIn key={c.id} delay={idx * 0.05} as="article">
             <Link href={`/work/${c.id}`} className="tile h-full">
