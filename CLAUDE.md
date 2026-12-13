@@ -152,3 +152,27 @@ files changed this session, decisions made and why, open questions awaiting
 the user, and the last `npm run verify` result. Drop file dumps and tool
 output. After any compaction, re-read `CLAUDE.md` and `docs/HANDOFF.md`
 before continuing.
+
+## Compaction check — strict, objective, run after every compaction
+
+Context compaction (autocompact at 400K) must not lower quality. After every
+compaction, before any other work, the model runs this check and reports
+PASS/FAIL to the user in one line each:
+
+1. **Re-read** `CLAUDE.md` and `docs/HANDOFF.md`.
+2. **Recall test.** State from memory: current phase, branch, files changed,
+   open questions. Compare with `docs/HANDOFF.md` and `git status`/`git log`.
+   Any wrong or missing item = FAIL.
+3. **Rules test.** List the seven constraints and the token palette. Any
+   missing or altered item = FAIL.
+4. **Regression test.** Run `npm run verify`. Any new failure vs the last
+   recorded result = FAIL.
+5. **No invention.** Any metric, scope or ownership claim not in the repo
+   files = FAIL.
+
+**Action on FAIL:** stop work, report which check failed and what was lost,
+restore the lost detail from files, and re-run the check. A second FAIL in
+the same session, or any FAIL on items 3–5, means the 400K threshold is not
+safe: tell the user to run `/autocompact` and set it back to 1M. The model
+cannot change that setting itself — only the user can — so it must say so
+plainly and not continue past the second FAIL.
