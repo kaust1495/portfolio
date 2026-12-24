@@ -1,29 +1,32 @@
-"use client";
+export function NowCard() {
+  return (
+    <div className="ds-now">
+      <dl>
+        <div className="ds-now-row">
+          <dt>Status</dt>
+          <dd>
+            <span className="ds-dot" aria-hidden="true" />
+            Building FirstStep Legal AI
+          </dd>
+        </div>
+        <div className="ds-now-row">
+          <dt>Now</dt>
+          <dd>PGP TBM, Masters&rsquo; Union · Cohort 7</dd>
+        </div>
+        <div className="ds-now-row">
+          <dt>Before</dt>
+          <dd>Software Developer, Bank of America · 2023–2026</dd>
+        </div>
+        <div className="ds-now-row">
+          <dt>Open to</dt>
+          <dd>Product · Founder&rsquo;s office · Venture</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
 
-import { useRef } from "react";
-import Link from "next/link";
-import { hero, person } from "@/content/profile";
-
-const rail = [
-  { n: "00", label: "The route", href: "#route" },
-  { n: "01", label: "The work", href: "#work" },
-  { n: "02", label: "The proof", href: "#proof" },
-  { n: "03", label: "Try it", href: "#try" },
-  { n: "04", label: "Say hello", href: "#contact" },
-];
-
-const receipts = [
-  "2.5 hrs/day back for a team of 11",
-  "50+ servers consolidated",
-  "~40% less deploy lag",
-  "150-server upgrade, on date",
-  "40 months in banking infrastructure",
-  "FirstStep live",
-  "LOSO May 2025, on schedule",
-  "High Five Award · DCRS",
-];
-
-export function Cover() {
+export function Cover() { {
   const ref = useRef<HTMLElement | null>(null);
 
   function onPointerMove(e: React.PointerEvent<HTMLElement>) {
@@ -85,32 +88,15 @@ export function Cover() {
               About <span className="arr" aria-hidden="true">→</span>
             </Link>
           </div>
+
+          <p className="ds-nowline">
+            <span className="ds-dot" aria-hidden="true" />
+            Building FirstStep Legal AI · PGP TBM, Masters&rsquo; Union
+          </p>
         </div>
 
         <aside className="ds-cover-side ds-rise">
-          <div className="ds-now">
-            <dl>
-              <div className="ds-now-row">
-                <dt>Status</dt>
-                <dd>
-                  <span className="ds-dot" aria-hidden="true" />
-                  Building FirstStep Legal AI
-                </dd>
-              </div>
-              <div className="ds-now-row">
-                <dt>Now</dt>
-                <dd>PGP TBM, Masters&rsquo; Union · Cohort 7</dd>
-              </div>
-              <div className="ds-now-row">
-                <dt>Before</dt>
-                <dd>Software Developer, Bank of America · 2023–2026</dd>
-              </div>
-              <div className="ds-now-row">
-                <dt>Open to</dt>
-                <dd>Product · Founder&rsquo;s office · Venture</dd>
-              </div>
-            </dl>
-          </div>
+          <NowCard />
         </aside>
       </div>
 

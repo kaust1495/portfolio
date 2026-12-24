@@ -402,6 +402,19 @@ h1, h2, h3, h4 {
 .ds-btn .arr { transition: transform 220ms var(--ease); }
 .ds-btn:hover .arr { transform: translateX(3px); }
 
+/* Status one-liner: phones only, where the card leaves the cover. */
+.ds-nowline {
+  display: none;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* The card's own block below the cover: phones only. */
+.ds-now-after { display: none; }
+
 /* Now card */
 .ds-now {
   background: var(--bg-2);
@@ -841,6 +854,12 @@ h1, h2, h3, h4 {
 }
 @media (max-width: 767px) {
   :root { --float-band: 152px; --float-edge: 32px; }
+  /* The card cannot fit on a phone cover above the floating band without
+     cutting the lede, so it moves to its own block and the cover keeps a
+     one-line status. The cover then fits one screen at 390x844. */
+  .ds-cover-side { display: none; }
+  .ds-nowline { display: block; }
+  .ds-now-after { display: block; }
   .ds-cover-actions .ds-btn--ghost:last-child { display: none; }
   /* The rail is removed on phones on purpose: the nav already carries the same
      four destinations, and the cover has to fit one screen. */

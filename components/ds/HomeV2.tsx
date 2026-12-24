@@ -1,5 +1,5 @@
 import { person, github, contact } from "@/content/profile";
-import { Cover } from "@/components/ds/Cover";
+import { Cover, NowCard } from "@/components/ds/Cover";
 import { Route } from "@/components/ds/Route";
 import { WorkBlocks } from "@/components/ds/WorkBlocks";
 import { ProofBand } from "@/components/ds/ProofBand";
@@ -15,6 +15,15 @@ export function HomeV2() {
   return (
     <div className="ds-page">
       <Cover />
+
+      <section className="ds-section ds-now-after" id="now">
+        <div className="ds-wrap">
+          <p className="ds-label">00 / Now</p>
+          <div style={{ marginTop: 16 }}>
+            <NowCard />
+          </div>
+        </div>
+      </section>
 
       <section className="ds-section" id="route">
         <div className="ds-wrap">
