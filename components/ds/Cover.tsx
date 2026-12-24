@@ -26,7 +26,7 @@ export function NowCard() {
   );
 }
 
-export function Cover() { {
+export function Cover() {
   const ref = useRef<HTMLElement | null>(null);
 
   function onPointerMove(e: React.PointerEvent<HTMLElement>) {
