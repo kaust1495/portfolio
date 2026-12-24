@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  Instrument_Serif,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import { person, github } from "@/content/profile";
 import "@/components/home/palette.css";
 import { siteTitle, siteDescription } from "@/lib/seo";
@@ -9,16 +14,27 @@ import { AskMe } from "@/components/chat/AskMe";
 import { Buddy } from "@/components/Buddy";
 import { Hum } from "@/components/Hum";
 import "./globals.css";
+import "@/components/ds/tokens.css";
 
-/* Four Chapters / cinematic — Fraunces for display and reading (old-style
-   serif with optical sizing), IBM Plex Mono for director's-note annotations.
-   Both are OFL-licensed and served by next/font, so the preview adds no
-   external font request. */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+/* The Build Book (see /DESIGN.md): Bricolage Grotesque for display,
+   Instrument Sans for body, Instrument Serif italic for the one emphasised
+   phrase, IBM Plex Mono for labels. All OFL, served by next/font. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz", "wght"],
+  display: "swap",
+});
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  display: "swap",
+});
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
   display: "swap",
 });
 const plexMono = IBM_Plex_Mono({
@@ -69,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={`${fraunces.variable} ${plexMono.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${plexMono.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

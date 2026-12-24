@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Home } from "@/components/home/Home";
+import { HomeV2 } from "@/components/ds/HomeV2";
 import { routeMetadata, siteDescription } from "@/lib/seo";
 
 export const metadata: Metadata = routeMetadata({
@@ -8,5 +8,5 @@ export const metadata: Metadata = routeMetadata({
 });
 
 export default function HomePage() {
-  return <Home />;
+  return <HomeV2 />;
 }
