@@ -302,6 +302,12 @@ Rules:
   `--gut` and stay out of it.
 - Floating UI never overlaps text on a phone: if a control would sit over
   content at < 768, the content moves up, not the control down.
+- **The cover must fit one screen at 390×844, above the band.** The now-card
+  cannot fit there alongside the lede without cutting copy, so below 768 the
+  card leaves the cover and becomes its own block (`00 / Now`) directly after
+  it; the cover keeps a one-line status so the first screen still says what he
+  is doing. The card is not duplicated on desktop, where it stays in the cover's
+  right column.
 
 ### Fill the screen
 
