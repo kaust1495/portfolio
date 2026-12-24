@@ -4,6 +4,8 @@ Personal site. Next.js (App Router) + TypeScript + Tailwind v4, deployed on Verc
 
 ## Develop
 
+Requires Node.js 20.9 or newer; Next.js 16 will not install on older versions.
+
 ```bash
 npm install
 npm run dev      # http://localhost:3000
