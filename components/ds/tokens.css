@@ -54,6 +54,10 @@
 
   /* Layout */
   --gut: clamp(20px, 5vw, 64px);
+  /* Reserved band at the bottom of the viewport for floating UI (Buddy,
+     ask bubble, sound pill). Content never enters it. See DESIGN.md §5. */
+  --float-band: 0px;
+  --float-edge: 96px;
   --container: 1280px;
   --section: clamp(72px, 10vh, 128px);
   --nav-h: 64px;
@@ -263,6 +267,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   justify-content: center;
   padding-top: calc(var(--nav-h) + 24px);
+  padding-bottom: var(--float-band);
   overflow: hidden;
 }
 .ds-spot {
@@ -445,6 +450,22 @@ h1, h2, h3, h4 {
   overflow: hidden;
   padding-block: 12px;
   background: var(--bg);
+  /* Full-bleed, but it passes under fixed controls: fade both ends instead of
+     letting them clip the first and last item. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--float-edge),
+    #000 calc(100% - var(--float-edge)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--float-edge),
+    #000 calc(100% - var(--float-edge)),
+    transparent 100%
+  );
 }
 .ds-marquee-track {
   display: flex;
@@ -800,6 +821,7 @@ h1, h2, h3, h4 {
  * Responsive
  * ------------------------------------------------------------------ */
 @media (max-width: 1023px) {
+  :root { --float-band: 88px; }
   .ds-cover-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -818,7 +840,11 @@ h1, h2, h3, h4 {
   .ds-stage-proof { border-left: none; border-top: 1px solid var(--rule-soft); padding: 20px 0 0; }
 }
 @media (max-width: 767px) {
+  :root { --float-band: 152px; --float-edge: 32px; }
   .ds-cover-actions .ds-btn--ghost:last-child { display: none; }
+  /* The rail is removed on phones on purpose: the nav already carries the same
+     four destinations, and the cover has to fit one screen. */
+  .ds-rail { display: none; }
   .ds-blocks { grid-template-columns: 1fr; }
   .ds-block:nth-child(n) { grid-column: span 1; min-height: 0; }
   .ds-figures { grid-template-columns: 1fr; gap: 20px; }
