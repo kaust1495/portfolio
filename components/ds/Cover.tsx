@@ -1,3 +1,28 @@
+"use client";
+
+import { useRef } from "react";
+import Link from "next/link";
+import { hero, person } from "@/content/profile";
+
+const rail = [
+  { n: "00", label: "The route", href: "#route" },
+  { n: "01", label: "The work", href: "#work" },
+  { n: "02", label: "The proof", href: "#proof" },
+  { n: "03", label: "Try it", href: "#try" },
+  { n: "04", label: "Say hello", href: "#contact" },
+];
+
+const receipts = [
+  "2.5 hrs/day back for a team of 11",
+  "50+ servers consolidated",
+  "~40% less deploy lag",
+  "150-server upgrade, on date",
+  "40 months in banking infrastructure",
+  "FirstStep live",
+  "LOSO May 2025, on schedule",
+  "High Five Award · DCRS",
+];
+
 export function NowCard() {
   return (
     <div className="ds-now">
@@ -89,6 +114,8 @@ export function Cover() {
             </Link>
           </div>
 
+          {/* Phones only: the card leaves the cover below 768 so the first
+              screen clears the floating UI band. See DESIGN.md §5. */}
           <p className="ds-nowline">
             <span className="ds-dot" aria-hidden="true" />
             Building FirstStep Legal AI · PGP TBM, Masters&rsquo; Union
