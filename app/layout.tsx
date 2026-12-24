@@ -22,7 +22,7 @@ import "@/components/ds/tokens.css";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["opsz", "wght"],
+  axes: ["opsz"],
   display: "swap",
 });
 const instrumentSans = Instrument_Sans({
