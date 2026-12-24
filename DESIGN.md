@@ -279,6 +279,30 @@ next section is the reset. Inside a section, density is welcome — the grid
 holds it together. What is forbidden is a large empty area with nothing on the
 grid: every viewport has content touching at least two edges of the grid.
 
+### Floating UI band
+
+Buddy, the ask bubble, the sound pill and the command bar are fixed. They live
+in a **reserved band**, and content never enters it:
+
+| Breakpoint | `--float-band` (bottom reserve) | `--float-edge` (side fade) |
+|---|---|---|
+| ≥ 1024 | 0 — the band is empty on desktop because the cover's last element is the marquee, which fades instead | 96px |
+| 768–1023 | 88px | 96px |
+| < 768 | 152px (Buddy sits above the ask bubble on phones) | 32px |
+
+Rules:
+
+- The cover carries `padding-bottom: var(--float-band)`, so its last content
+  block always clears the floating controls. Any new section that ends the
+  viewport gets the same padding.
+- **A full-bleed element that passes under a fixed control must fade, not be
+  clipped.** The marquee is the only one: it fades to transparent over
+  `--float-edge` at both ends. Full-bleed elements that are interactive (the
+  route rail, work blocks) are never placed in the band; they are inset by
+  `--gut` and stay out of it.
+- Floating UI never overlaps text on a phone: if a control would sit over
+  content at < 768, the content moves up, not the control down.
+
 ### Fill the screen
 
 The cover is `100svh` and every element in it is anchored to an edge or the
@@ -390,9 +414,9 @@ the live product. A section with only text is not allowed on the homepage.
 
 | Breakpoint | Width | Changes |
 |---|---|---|
-| `sm` | < 640 | 4 cols, 20px gutters. Cover stacks: name → statement → now card → marquee. Rail becomes a horizontal strip under the name. Section padding 72px. |
+| `sm` | < 640 | 4 cols, 20px gutters. Cover stacks: name → statement → now card → marquee. The numbered rail is **removed** (the nav carries the same destinations and the cover must fit one screen). Section padding 72px. |
 | `md` | 640–767 | 4 cols, 24px gutters. Work blocks full width. |
-| `lg` | 768–1023 | 6 cols. Cover becomes 2 rows: rail+name / now card. Work grid 7/5 becomes 1/1. |
+| `lg` | 768–1023 | 6 cols. Cover becomes 2 rows: rail+name / now card; the rail is a horizontal strip here. Work grid 7/5 becomes 1/1. |
 | `xl` | 1024–1279 | 12 cols, full cover composition, spotlight enabled. |
 | `2xl` | ≥ 1280 | Container caps at 1280px; the grid extends into the gutters as background only. |
 
