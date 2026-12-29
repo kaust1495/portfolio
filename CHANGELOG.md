@@ -2,13 +2,21 @@
 
 The register is meant to visibly evolve. Newest first.
 
+## Public facts corrected — 29 Dec 2026 (branch `fix/public-facts`)
+
+- **Claims now match the record**: MUIF role is Core Member, the .NET 8 move is
+  a proof of concept, and the time at Bank of America is 3 years 4 months,
+  ending May 2026.
+- **LinkedIn link** points to the current profile address.
+- **Resume** replaced with a corrected version.
+
 ## Audit fixes — 2 Nov 2026 (branch `fix/audit-findings`)
 
 - **No third-party text on the homepage.** The live Hacker News headline is
   gone; the Now strip mentions FirmQuote instead.
 - **Decision deck** resumes at the first unanswered card, so new or reordered
   cards are never skipped.
-- **Unscoped claims removed**: "top percentile" (MUIF) until the exact wording
+- **Unscoped claims removed**: the MUIF ranking until the exact wording
   is confirmed, and the JSON-LD `worksFor` that named Bank of America as a
   current employer.
 - **`check:meta`** now reads routes from the build manifest, so new pages are

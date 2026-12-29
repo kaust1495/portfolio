@@ -22,7 +22,7 @@ export const answers: Answer[] = [
     question: "Who are you?",
     suggest: true,
     answer:
-      "Kaustubh Jain. I spent three years as an engineer at Bank of America — .NET modernization, release automation, and a governed agentic-AI prototype called Helix. Now I'm at Masters' Union doing the PGP in Technology & Business Management, heading toward product, venture, or building something of my own.",
+      "Kaustubh Jain. I spent three years as an engineer at Bank of America — platform upgrades, release automation, and a governed agentic-AI prototype called Helix. Now I'm at Masters' Union doing the PGP in Technology & Business Management, heading toward product, venture, or building something of my own.",
     link: { label: "Read the full story", href: "/about" },
   },
   {
@@ -65,7 +65,7 @@ export const answers: Answer[] = [
     match: ["bank of america", "boa", "bank", "banking", "previous job", "last job", "engineer"],
     question: "What did you do at Bank of America?",
     answer:
-      "Feb 2023 to June 2026, in Global Markets & Consumer Banking Technology at GIFT City. Migrated core apps from .NET Framework 4.8 to .NET 8, containerized onto OpenShift, automated the daily release with Ansible and Jenkins, and coordinated a 150+ server Captiva upgrade to hit the August release. Four recognition awards while I was there.",
+      "Feb 2023 to May 2026, in Global Markets & Consumer Banking Technology in Gandhinagar. Worked on a production-ready proof of concept for moving from .NET Framework 4.8 to .NET 8, containerized web apps onto OpenShift, automated the daily release with Ansible and Jenkins, and coordinated a 150+ server Captiva upgrade to hit the August release. Four recognition awards while I was there.",
     link: { label: "The details", href: "/work/platform-automation" },
   },
   {
@@ -89,7 +89,7 @@ export const answers: Answer[] = [
     match: ["investing", "fund", "muif", "portfolio fund", "stocks", "markets", "vc", "venture"],
     question: "Do you invest?",
     answer:
-      "I invest through the Masters' Union Investment Fund (MUIF), where I'm in the top 1 percentile. Venture is one of the three paths I'm seriously considering — early-stage diligence is a good fit for someone who can actually read the technical claims in a pitch.",
+      "I'm a Core Member of the Masters' Union Investment Fund (MUIF). Venture is one of the three paths I'm seriously considering — early-stage diligence is a good fit for someone who can actually read the technical claims in a pitch.",
   },
   {
     id: "skills",

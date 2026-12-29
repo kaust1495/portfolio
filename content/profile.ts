@@ -12,7 +12,7 @@ export const person = {
   role: "Product · Systems · 0→1",
   location: "Gurugram, India",
   email: "kaustubhjain98@gmail.com",
-  linkedin: "https://www.linkedin.com/in/kaustubh-jain-495459243",
+  linkedin: "https://www.linkedin.com/in/connect-kaustubh-jain",
   resumeHref: "/kaustubh-jain-resume.pdf",
   // Drives metadataBase / OG / sitemap / JSON-LD.
   siteUrl: "https://kaustubhjain.vercel.app",
@@ -23,7 +23,7 @@ export const hero = {
   name: "Kaustubh Jain",
   statement: "Engineer turned product builder.",
   sub:
-    "Three years at Bank of America shipping banking infrastructure — .NET modernization, release automation, and a governed agentic-AI prototype. Now at Masters' Union, working toward product, venture, or a company of my own.",
+    "Three years at Bank of America shipping banking infrastructure — platform upgrades, release automation, and a governed agentic-AI prototype. Now at Masters' Union, working toward product, venture, or a company of my own.",
   location: "Gurugram, India · open to relocate",
 };
 
@@ -50,8 +50,8 @@ export const now = {
   heading: "Where I am now",
   body: [
     "I'm in the PGP in Technology & Business Management at Masters' Union in Gurugram — a deliberate pivot from writing the code to choosing what the code should do.",
-    "Day to day: investing through the Masters' Union Investment Fund (MUIF, top 1 percentile), competing in case competitions (Galderma, and others through Unstop), and shipping side projects like FirstStep Legal AI.",
-    "The path here wasn't linear — civil engineering, then advanced computing at C-DAC, then three and a half years of infrastructure work at Bank of America. What I keep coming back to: the interesting problems sit between what's technically true and what's worth doing.",
+    "Day to day: Core Member of the Masters' Union Investment Fund (MUIF), competing in case competitions (2nd Runner-up, Sankalp 2026), and shipping side projects like FirstStep Legal AI.",
+    "The path here wasn't linear — civil engineering, then advanced computing at C-DAC, then 3 years 4 months of infrastructure work at Bank of America. What I keep coming back to: the interesting problems sit between what's technically true and what's worth doing.",
   ],
   targets: [
     { k: "Product", v: "0→1 and platform, technical products, AI-native workflows" },
@@ -154,7 +154,7 @@ export const caseStudies: CaseStudy[] = [
     insight:
       "Internal tools have users too. The developers and administrators inside the bank are a user base with a workflow, a satisfaction level, and metrics — and nobody was treating their experience as a product.",
     work: [
-      "Helped lead the migration of core applications from .NET Framework 4.8 to .NET 8, prioritizing by user impact and technical-debt reduction.",
+      "Worked on a production-ready proof of concept for moving from .NET Framework 4.8 to .NET 8, prioritizing by user impact and technical-debt reduction.",
       "Containerized web applications and deployment pipelines onto OpenShift to standardize environments and kill configuration drift.",
       "Automated the daily deployment cycle with Ansible and Jenkins, and coordinated a 150+ server upgrade for the Captiva platform to hit the August release date.",
     ],
@@ -202,7 +202,7 @@ export const beyond = {
   ],
   facts: [
     { k: "Education", v: "PGP TBM, Masters' Union · PGDAC, C-DAC · B.E. Civil, SPPU" },
-    { k: "Investing", v: "Masters' Union Investment Fund (MUIF) — top 1 percentile" },
+    { k: "Investing", v: "Core Member, Masters' Union Investment Fund (MUIF)" },
     { k: "Published", v: "Green-building retrofit study, JETIR Vol. 8 (2021)" },
     { k: "Recognition", v: "Four awards at Bank of America — Silver, Bronze, 2× High Five" },
     { k: "Languages", v: "English, Hindi, Marathi" },
@@ -224,7 +224,7 @@ export const contact = {
     "Hiring for product, building a fund, starting something, or just want to compare notes on agentic systems — I read everything that comes in and reply to most of it.",
   links: [
     { label: "Email", value: person.email, href: `mailto:${person.email}` },
-    { label: "LinkedIn", value: "in/kaustubh-jain", href: person.linkedin },
+    { label: "LinkedIn", value: "in/connect-kaustubh-jain", href: person.linkedin },
     { label: "GitHub", value: "@kaust1495", href: github },
     { label: "Resume", value: "PDF ↗", href: person.resumeHref },
   ],
