@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { name, opening, say } from "@/content/copy";
+import { name, opening } from "@/content/copy";
 
 export const siteUrl = "https://kaustubhjain.vercel.app";
-export const siteTitle = `${name}: ${say(opening.lines)}`;
-export const siteDescription = `${opening.line} ${say(opening.lines)}`;
+export const siteTitle = `${name}: ${opening.title.join(" ")}`;
+export const siteDescription = `${opening.line} ${opening.title.join(" ")}`;
 
 /** Metadata for one route. Each route names its own URL, so none inherits the home page's. */
 export function routeMetadata({ path, title = siteTitle }: { path: string; title?: string }): Metadata {

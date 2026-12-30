@@ -1,48 +1,50 @@
 import type { Metadata } from "next";
-import { awards, bank, certificates, civil, contact, ending, feesathi, firmquote, leadloop, name, opening, say, shopkar, skills, software } from "@/content/copy";
-import type { Line } from "@/content/copy";
+import Art from "@/components/Art";
+import End from "@/components/End";
+import { awards, bank, certificates, civil, contact, feesathi, firmquote, leadloop, mailto, name, opening, projects, shopkar, skills, years } from "@/content/copy";
 import { routeMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = routeMetadata({ path: "/short", title: `${name}: Short version` });
+export const metadata: Metadata = routeMetadata({ path: "/short", title: `${name}: Summary` });
 
-const own: { name: string; lines: Line[]; text: string; label?: string; link?: { text: string; url: string } }[] = [firmquote, feesathi, shopkar, leadloop];
+type Own = { name: string; title: string; steps?: readonly { title: string; text: string }[]; text?: string; label?: string; links?: readonly { text: string; url: string }[] };
+const own: Own[] = [firmquote, feesathi, shopkar, leadloop];
 
-/** Everything on one still page, with the work the main page leaves out. Prints on paper. */
+/** Everything on one still page. Prints on paper. */
 export default function ShortPage() {
   return (
-    <main id="main" tabIndex={-1} className="short">
+    <main id="main" tabIndex={-1}>
+      <div className="short">
       <div className="who">
+        <div>
         <h1>{name}</h1>
-        <p>{opening.line} {say(opening.lines)}</p>
-        <p className="acts"><a className="btn" href={`mailto:${contact.email}`}>Email me</a><a href={contact.resume}>Resume</a><a href={contact.linkedin}>LinkedIn</a><a href={contact.github}>GitHub</a></p>
-        {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-        <img src="/move/f8.webp" alt={name} width={1216} height={1350} fetchPriority="high" />
+        <p>{opening.line} {opening.title.join(" ")}</p>
+        <p className="acts"><a className="btn" href={mailto}>Email me</a><a href={contact.resume}>Resume</a><a href={contact.linkedin}>LinkedIn</a><a href={contact.github}>GitHub</a></p>
+        </div>
+        <Art n="him" alt={name} eager />
       </div>
       <article>
         <h2>{bank.name}</h2>
         <div>
-          <h3>{say(bank.lines)}</h3>
           <p>{bank.text}</p>
-          {[bank.servers, bank.records].map((more) => <div key={more.text}><h4>{say(more.lines)}</h4><p>{more.text}</p></div>)}
-          <p>{bank.check}</p>
-          <p><b>{bank.helix.name}.</b> {bank.helix.text} <b>{bank.helix.label}</b></p>
+          <ul>{bank.list.map((b) => <li key={b.title}><b>{b.title}.</b> {b.text}</li>)}<li><b>{bank.check.title}.</b> {bank.check.text}</li><li><b>{bank.helix.title}.</b> {bank.helix.text} <b>{bank.helix.label}</b></li></ul>
         </div>
       </article>
       {own.map((o) => (
         <article key={o.name}>
           <h2>{o.name}</h2>
-          <div><h3>{say(o.lines)}</h3><p>{o.text} {o.label && <b>{o.label}</b>} {o.link && <a href={o.link.url}>{o.link.text}</a>}</p></div>
+          <div><h3>{o.title}</h3>{o.steps && <ul>{o.steps.map((t) => <li key={t.title}><b>{t.title}.</b> {t.text}</li>)}</ul>}{o.text && <p>{o.text} {o.label && <b>{o.label}</b>}</p>}{o.links && <p className="acts">{o.links.map((l) => <a key={l.url} href={l.url}>{l.text}</a>)}</p>}</div>
         </article>
       ))}
-      <article><h2>{awards.name}</h2><ul>{awards.list.map((a) => <li key={a.title}><b>{a.title}.</b> {a.text}</li>)}</ul></article>
-      <article><h2>{skills.name}</h2><ul>{skills.list.map((s) => <li key={s.title}><b>{s.title}.</b> {s.text}.</li>)}<li><b>{skills.tools.name}.</b> {skills.tools.text}.</li></ul></article>
+      <article><h2>{awards.name}</h2><ul>{awards.list.map((a) => <li key={a.title}><b>{a.title}.</b> {a.text}{"link" in a && a.link.url[0] === "h" && <> <a href={a.link.url}>{a.link.text}</a></>}</li>)}</ul></article>
+      <article><h2>{skills.name}</h2><ul>{skills.list.map((s) => <li key={s.title}><b>{s.title}, with {s.tool}.</b> {s.text}.</li>)}<li>{skills.more}</li></ul></article>
       <article>
         <h2>{certificates.name}</h2>
         <ul>{certificates.list.map((c) => <li key={c.title}><b>{c.title}.</b> {c.by} ({c.when}). {c.text}.</li>)}<li><b>{certificates.more.name}.</b> {certificates.more.text}</li></ul>
       </article>
-      <article><h2>{civil.name}</h2><div><h3>{say(civil.lines)}</h3><p>{civil.text}</p><ul>{civil.list.map((e) => <li key={e.title}><b>{e.title}.</b> {e.text}, {e.when}.</li>)}</ul></div></article>
-      <article><h2>{software.name}</h2><p>{software.text} Also live: <a href={software.live[0].url}>{software.live[0].text}</a> and <a href={software.live[1].url}>{software.live[1].text}</a>.</p></article>
-      <article className="last"><h2>{say(ending.lines)}</h2><p><a href={`mailto:${contact.email}`}>{contact.email}</a></p></article>
+      <article><h2>{civil.name}</h2><div><h3>{civil.title}</h3><p>{civil.text} <a href={civil.link.url}>{civil.link.text}</a></p><ul>{years.list.map((y) => <li key={y.year}><b>{y.title}.</b> {y.role}, {y.when}.</li>)}</ul></div></article>
+      <article><h2>{projects.also.title}</h2><ul>{[...projects.list.slice(3).map((p) => ({ title: p.name, text: `${p.what} ${p.part}` })), ...projects.also.list, ...projects.cases.list].map((g) => <li key={g.title}><b>{g.title}.</b> {g.text}</li>)}</ul></article>
+      </div>
+      <End />
     </main>
   );
 }

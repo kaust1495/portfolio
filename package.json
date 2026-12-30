@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:meta": "node scripts/check-metadata.mjs",
     "check:copy": "node scripts/check-copy.mjs",
-    "verify": "npm run check:copy && npm run typecheck && npm run lint && npm run build && npm run check:meta"
+    "check:games": "node scripts/check-games.mjs",
+    "verify": "npm run check:copy && npm run check:games && npm run typecheck && npm run lint && npm run build && npm run check:meta"
   },
   "dependencies": {
     "next": "16.5.3",

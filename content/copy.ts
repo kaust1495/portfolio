@@ -6,130 +6,220 @@ export const contact = {
   github: "https://github.com/kaust1495",
   resume: "/kaustubh-jain-resume.pdf",
 };
+const mail = { subject: "Can we talk?", body: "Hi Kaustubh,\n\nI saw your website and wanted to talk about" };
+export const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
 
-/**
- * One line of a headline: the words, the font width in %, and how long the line is at that width, in letter sizes.
- * The page sizes each line from the last number, so every line fills its column and nothing is measured or moved while
- * someone reads. New words? Measure them once, in the browser, at 760 weight: width at 100 px, divided by 100.
- */
-export type Line = [words: string, stretch: number, long: number];
-export const say = (lines: Line[]) => lines.map(([words]) => words).join(" ");
+export const tabs = [
+  { text: "Home", url: "/" },
+  { text: "Projects", url: "/projects" },
+  { text: "Games", url: "/games" },
+  { text: "Summary", url: "/short" },
+  { text: "Resume", url: contact.resume },
+];
 
 export const opening = {
-  lines: [["When work is", 93, 6.061], ["stuck, I get it", 101, 6.068], ["moving.", 111, 3.856]] as Line[],
-  line: "Civil engineer, then a bank, now my own products.",
+  title: ["I find the slow step", "and fix it."],
+  line: "Civil engineer first, then 3 years 4 months in software at Bank of America. Now I build and launch my own products.",
+  hint: "Push one ball and the whole row moves. Fixing one slow step works the same way.",
   proofs: [
-    { to: "bank", big: "2.5 hours", text: "a day saved for a team of 11, Bank of America" },
-    { to: "awards", big: "2nd Runner-up", text: "Sankalp 2026, 17,000+ registrations" },
-    { to: "firmquote", big: "FirmQuote", text: "fixed-price quotes, live" },
-    { to: "shopkar", big: "Profitable", text: "Shopkar, nine people, eleven weeks" },
+    { to: "bank", big: "2.5 hours a day", text: "saved for a team of 11 at Bank of America, by automating deployments" },
+    { to: "awards", big: "2nd Runner-up", text: "at Sankalp 2026, a climate contest with 17,000+ registrations" },
+    { to: "firmquote", big: "FirmQuote, FeeSathi", text: "two products I launched, for freelancers and for tutors" },
+    { to: "shopkar", big: "Finished profitable", text: "Shopkar, a store nine of us ran for eleven weeks" },
   ],
-};
+} as const;
 
 export const bank = {
-  name: "Bank of America",
-  lines: [["2.5 hours", 94, 4.179], ["a day saved", 104, 5.548], ["for a team", 131, 5.557], ["of 11.", 151, 3.487]] as Line[],
-  text: "Manual deployments ate hours every day at Bank of America. I mapped them, ranked the fixes and automated them.",
-  servers: {
-    lines: [["About 40%", 94, 4.774], ["less deployment lag.", 83, 8.674]] as Line[],
-    text: "Failures came from servers that had drifted apart. I traced them and moved to OpenShift. 50+ servers consolidated.",
-  },
-  records: {
-    lines: [["1,000+ records,", 79, 6.458], ["on schedule.", 80, 5.264]] as Line[],
-    text: "1,000+ subpoena records had to change systems. I wrote the requirements. Released May 2025.",
-  },
-  check: "Before one bank release I raised a failed check. The final call was not mine. The warning was.",
-  helix: { name: "Helix", text: "An agent proposes a release, an engineer approves it, and there is a record and a way back.", label: "Proof of concept, never rolled out." },
-};
+  name: "What I did at Bank of America",
+  text: "3 years 4 months in software, 2023 to 2026. From 2024 I was also Acting Product Owner.",
+  list: [
+    { art: "clock", title: "2.5 hours a day saved", text: "A team of 11 deployed software by hand. I mapped the steps, ranked the fixes and automated them." },
+    { art: "rack", title: "About 40% less deployment lag", text: "Releases failed because the servers no longer matched. I found the cause and moved 50+ servers to one setup." },
+    { art: "files", title: "1,000+ legal records moved", text: "Subpoena records had to change systems. I wrote what the new system had to do, and it was released on time in May 2025." },
+    { art: "swap", title: "150+ servers, 3 upgrades", text: "Captiva, which reads scanned documents, went from version 16.6 to 23.4. Windows went to 2019." },
+    { art: "calendar", title: "10 quarterly releases on time", text: "And 5 risk-control exercises, also on time." },
+    { art: "hub", title: "5 teams, one contact", text: "I was the main contact between the vendor, OpenText, and 5 teams in the US and India." },
+    { art: "badge", title: "9 trainings given", text: "On Agile, Jira, GitHub and app security. New joiners were releasing in under 2 weeks." },
+    { art: "panel", title: "12 old workflows upgraded", text: "In 2023, my first year. Critical jobs stayed at 100% stability." },
+  ],
+  check: { title: "I raised a failed check", text: "Before one bank release, a check had failed. I raised it. Others made the final decision." },
+  play: { title: "Try it yourself", text: "I made a one-minute game about finding the slow step.", link: { text: "Play it", url: "/games" } },
+  helix: { title: "Helix, an idea for safer releases", text: "An AI agent suggests a release, an engineer approves it, and every step is recorded so it can be undone.", label: "Proof of concept, never rolled out." },
+} as const;
 
+/* Each product says who it is for, then what happens, step by step. The number of a step is also on the picture. */
 export const firmquote = {
-  name: "FirmQuote",
-  lines: [["The client approves", 64, 7.425], ["one price.", 100, 4.546], ["Extra work", 109, 5.255], ["gets its own.", 99, 5.88]] as Line[],
-  text: "FirmQuote is live. I count it as working only when the client opens the quote.",
-  link: { text: "Open FirmQuote", url: "https://firmquote.tech" },
-};
+  name: "FirmQuote", status: "Live",
+  title: "For freelancers who agree one price, then get asked for more work.",
+  steps: [
+    { title: "Write the quote", text: "What is included, what is not, and one fixed price." },
+    { title: "The client accepts", text: "On one link, no account needed. That version is locked, with the date." },
+    { title: "Extra work gets its own price", text: "A new request is a change order. The client accepts or declines it." },
+  ],
+  links: [{ text: "Open FirmQuote", url: "https://www.firmquote.tech" }, { text: "Product Hunt", url: "https://www.producthunt.com/products/firmquote" }],
+} as const;
 
 export const feesathi = {
-  name: "FeeSathi",
-  lines: [["I spoke to", 139, 5.558], ["10 tutors", 100, 4.175], ["before I", 151, 4.606], ["built it.", 151, 4.1]] as Line[],
-  text: "FeeSathi tracks fees and writes the WhatsApp reminder. The tutor checks it and sends it. Live.",
-  link: { text: "Open FeeSathi", url: "https://feesathi.tech" },
-};
+  name: "FeeSathi", status: "Live",
+  title: "For tutors who keep student fees in notebooks and Excel.",
+  steps: [
+    { title: "I asked 10 tutors first", text: "How do you know who has paid, and who to remind?" },
+    { title: "One page shows who owes", text: "Fees due, part payments, lesson times and attendance." },
+    { title: "The reminder is ready", text: "It writes the WhatsApp message. The tutor checks it and sends it." },
+  ],
+  links: [{ text: "Open FeeSathi", url: "https://www.feesathi.tech" }, { text: "Product Hunt", url: "https://www.producthunt.com/products/feesathi" }],
+} as const;
 
 export const shopkar = {
   name: "Shopkar",
-  lines: [["Nine people,", 108, 5.871], ["eleven weeks,", 99, 6.467], ["finished", 151, 4.697], ["profitable.", 100, 4.761]] as Line[],
-  text: "I chose suppliers from Delhi wholesaler quotes, worked out margins and watched the cash. Shopkar, Masters' Union challenge, 2026.",
-};
+  title: "A store nine of us ran for eleven weeks. It finished profitable.",
+  steps: [
+    { title: "Suppliers", text: "I compared quotes from Delhi wholesalers and chose who to buy from." },
+    { title: "Margins", text: "I worked out what each product would earn before we listed it." },
+    { title: "Cash", text: "I tracked what came in and what went out, every week in Excel." },
+  ],
+  text: "Part of the Masters' Union drop-shipping challenge, July to September 2026.",
+} as const;
 
 export const leadloop = {
-  name: "LeadLoop",
-  lines: [["Weigh one battery", 90, 7.996], ["three times.", 80, 5.007]] as Line[],
-  text: "LeadLoop gives each dead e-rickshaw battery one QR code and three scans. The weights must agree within ±5%. I interviewed at least 5 drivers.",
-  label: "Demo. No partner signed yet. I am still working out if it can be a business.",
-  link: { text: "Open the demo", url: "https://robinhood-leadloop.vercel.app" },
-};
+  name: "LeadLoop", status: "Demo",
+  title: "Follows a dead e-rickshaw battery from pickup to the recycler.",
+  text: "Each battery gets a QR sticker. It is scanned and weighed at three points, and the weights must agree within ±5%, so a missing or swapped battery shows up. I interviewed at least 5 drivers first.",
+  label: "No partner signed yet. I am still working out if it can be a business.",
+  stops: ["Pickup", "Yard", "Recycler"],
+  links: [{ text: "Open the demo", url: "https://robinhood-leadloop.vercel.app" }],
+} as const;
 
 export const awards = {
   name: "Awards",
   list: [
-    { art: "sankalp", title: "2nd Runner-up", text: "Sankalp by SFL Climate Edition 2026, Student Track. 17,000+ registrations. I presented LeadLoop." },
-    { art: "quiz", title: "1st place", text: "Pecunia 9.0, national management quiz, IBS Hyderabad, 2026." },
-    { art: "medals", title: "Silver and Bronze", text: "Bank of America: Silver for a release guide, Bronze for deployment plans, and 2 High Five awards." },
-    { art: "fund", title: "Core Member", text: "Masters' Union Investment Fund. I research listed companies and present to faculty." },
+    { art: "sankalp", title: "2nd Runner-up, Sankalp 2026", text: "A climate contest by Satin Finserv with 17,000+ registrations. I entered the Student Track alone and presented LeadLoop.", link: { text: "About the contest", url: "https://satinfinserv.com/sankalp-by-sfl/" } },
+    { art: "quiz", title: "1st place, Pecunia 9.0", text: "A national management quiz at IBS Hyderabad, November 2026.", link: { text: "See the post", url: "https://www.linkedin.com/posts/connect-kaustubh-jain_pecunia9-ibshyderabad-clubprayaas-ugcPost-7542512380979904512-gBdn/" } },
+    { art: "silver", title: "Silver award", text: "From Bank of America, for the guide I wrote for the August 2024 release." },
+    { art: "bronze", title: "Bronze award", text: "From Bank of America, for planning the deployments of 2024 to 2025." },
+    { art: "fund", title: "Core Member, investment fund", text: "At the Masters' Union Investment Fund I research listed companies and present them to faculty.", link: { text: "Try my market game", url: "/games#market" } },
+    { art: "hands", title: "2 High Five awards", text: "Two more awards for my work at Bank of America." },
+    { art: "thanks", title: "10 thank-you cards", text: "From leaders and colleagues at the bank, one of them for the Captiva upgrade." },
   ],
 } as const;
 
-/* Every skill stands next to the work that shows it. A link that starts with # goes to that work on the main page. */
+/* lo is how high each stage starts. It is a drawing, not a measurement. */
+export const years = {
+  title: "I follow the stock market, so here are my years as a chart.",
+  text: "Each stage starts higher because of the one before it.",
+  list: [
+    { art: "site", year: "2017", lo: 0, title: "Civil engineering", when: "2017 to 2021", role: "B.E. Civil, First Class with Distinction", added: "Published a paper on turning an existing campus into a green building.", place: { text: "Savitribai Phule Pune University", url: "https://www.unipune.ac.in" } },
+    { art: "lab", year: "2022", lo: .32, title: "Learning software", when: "2022", role: "PG Diploma in Advanced Computing", added: "With one small laptop you could build anything, from anywhere. I wanted in.", place: { text: "C-DAC, Pune", url: "https://www.cdac.in" } },
+    { art: "aisle", year: "2023", lo: .64, title: "First bank role", when: "2023", role: "Senior Tech Associate, Bank of America", added: "Critical jobs at 100% stability, and 12 old workflows upgraded." },
+    { art: "plan", year: "2024", lo: 1, title: "Owning releases", when: "2024 to 2026", role: "Software Engineer I B, Acting Product Owner, Bank of America", added: "2.5 hours a day saved, and 10 quarterly releases on time." },
+    { art: "lean", year: "2026", lo: 1, title: "Building my own products", when: "2026 to 2027", role: "PGP in Technology and Business Management", added: "FirmQuote and FeeSathi launched, and Shopkar finished profitable.", place: { text: "Masters' Union, Gurugram", url: "https://mastersunion.org" } },
+  ],
+} as const;
+
+/* Every skill stands next to a tool and the work that shows both. */
 export const skills = {
   name: "Skills",
-  line: "Each one, and where I used it.",
+  line: "Each row pairs a business skill with a tool, next to the work I used them for.",
+  sides: ["Business", "Technical"],
   list: [
-    { art: "talk", title: "User research", text: "I spoke to 10 tutors before I built FeeSathi", url: "#feesathi" },
-    { art: "clock", title: "Prioritising", text: "I ranked the fixes that saved 2.5 hours a day", url: "#bank" },
-    { art: "records", title: "Writing requirements", text: "I wrote them for moving 1,000+ subpoena records", url: "#records" },
-    { art: "quote", title: "Product metrics", text: "FirmQuote counts as working only when the client opens the quote", url: "#firmquote" },
-    { art: "stall", title: "Margins and cash flow", text: "Shopkar finished profitable", url: "#shopkar" },
-    { art: "teams", title: "Working across teams", text: "Main contact for the vendor OpenText, with 5 teams in the US and India" },
-    { art: "servers", title: "Automation and releases", text: "Ansible, Jenkins and OpenShift at the bank, and 10 quarterly releases on schedule", url: "#servers" },
-    { art: "agent", title: "AI agents, with a person deciding", text: "Helix: an agent proposes a release, an engineer approves it. Proof of concept, never rolled out" },
-    { art: "law", title: "Building with AI models", text: "FirstStep Legal AI explains Indian law and names the Act and Section", url: "https://firststeplegalai.lovable.app" },
-    { art: "jobs", title: "Search and matching", text: "Job Finder scores jobs from 6 boards against a resume", url: "https://job-finder-automation.vercel.app" },
+    { art: "rank", title: "Deciding what to fix first", tool: "Ansible, Jenkins", text: "2.5 hours a day saved for a team of 11" },
+    { art: "match", title: "Finding the real cause", tool: "OpenShift", text: "About 40% less deployment lag, 50+ servers consolidated" },
+    { art: "talk", title: "User research", tool: "TypeScript, Next.js", text: "10 tutors interviewed, then FeeSathi built for them" },
+    { art: "gauge", title: "Measuring a product", tool: "PostHog", text: "FirmQuote counts a quote only when the client opens it" },
+    { art: "call", title: "Working across teams", tool: "Jira", text: "5 teams in 2 countries, 10 quarterly releases on time" },
+    { art: "write", title: "Writing requirements", tool: "Data migration", text: "1,000+ legal records moved to a new system on time" },
+    { art: "coins", title: "Margins and cash", tool: "Excel", text: "Shopkar finished profitable" },
+    { art: "press", title: "Keeping people in control", tool: "AI agents", text: "Helix, a proof of concept: an engineer approves each release" },
+    { art: "law", title: "Explaining things simply", tool: "AI models", text: "FirstStep names the Act and Section behind each answer" },
   ],
-  tools: { name: "Tools", text: "Jira, Splunk, Jenkins, Ansible, OpenShift, C#, .NET 8, SQL, Python, TypeScript, Next.js, REST APIs, Excel" },
+  more: "Also: C#, .NET 8, SQL, Python, REST APIs, Splunk and GitHub.",
 } as const;
 
 export const certificates = {
   name: "Certificates",
   list: [
-    { title: "Forward Program", by: "McKinsey.org", when: "June 2026", text: "Structured problem solving, communication and digital tools" },
-    { title: "Gen AI Exchange Bootcamp", by: "Google Cloud and Hack2skill", when: "Attended in Ahmedabad", text: "Generative AI use cases on Google Cloud" },
-    { title: "GitHub Copilot and Introduction to Prompting", by: "Bank of America courses", when: "May and December 2025", text: "Development with an AI assistant, and prompt design" },
+    { title: "Forward Program", by: "McKinsey.org", when: "June 2026", text: "Structured problem solving, communication and digital tools", url: "https://www.mckinsey.org/our-programs/forward/overview" },
+    { title: "Gen AI Exchange Bootcamp", by: "Google Cloud and Hack2skill", when: "Attended in Ahmedabad", text: "Generative AI use cases on Google Cloud", url: "https://hack2skill.com/event/genaiexchangeprogram" },
+    { title: "GitHub Copilot and Prompting", by: "Bank of America courses", when: "May and December 2025", text: "Writing code with an AI assistant, and prompt design" },
     { title: "Secure App Development", by: "Bank of America courses", when: "April to July 2025", text: "With Threat Modeling and Cryptographic Standard" },
-    { title: ".NET Core", by: "Bank of America course", when: "May 2024", text: "40 hours, services for large companies" },
-    { title: "Kafka", by: "Bank of America course", when: "August 2024", text: "40 hours, event streaming" },
+    { title: ".NET Core", by: "Bank of America course", when: "May 2024", text: "40 hours on services for large companies" },
+    { title: "Kafka", by: "Bank of America course", when: "August 2024", text: "40 hours on sending live data between systems" },
   ],
   more: { name: "Case competitions I took part in", text: "IIM Ahmedabad: Armageddon and Product Wizards. ISB: Consulting Consortium 2026. XLRI Delhi: Prometheus X Next and XPitch." },
 } as const;
 
+/* The numbers are the ones in the published paper. */
 export const civil = {
   name: "Education",
-  lines: [["Keep what stands,", 81, 7.693], ["fix what does not.", 87, 7.685]] as Line[],
-  text: "I studied civil engineering in Pune, 2017 to 2021. The paper I published asked how an existing campus could become a green building. I still work like that.",
+  title: "My published paper: making an existing campus green without rebuilding it",
+  text: "I studied civil engineering in Pune, 2017 to 2021. With three classmates and our professor I worked out what could be added to a campus that already stands.",
+  steps: [
+    { title: "Solar panels", text: "60 kW on 5,000 sq ft of roof" },
+    { title: "Rain tank", text: "Stores the rain that falls on the roofs" },
+    { title: "Grey water filter", text: "Cleans used water for the gardens" },
+    { title: "Biogas", text: "24 kg of food waste runs a stove for 2.5 hours" },
+  ],
+  link: { text: "Read the paper", url: "https://www.jetir.org/view?paper=JETIR2106108" },
+} as const;
+
+export const missing = { title: "There is no page at this address.", link: "Go to the first page" };
+
+export const ending = { title: "Hiring, or building something I could help with? Write to me." };
+
+export const projects = {
+  title: "Things I have built",
+  text: "Products and demos I made myself, with AI assistants. Every screen here is the real one.",
   list: [
-    { title: "Masters' Union, Gurugram", text: "PGP in Technology and Business Management", when: "2026 to 2027" },
-    { title: "C-DAC, Pune", text: "PG Diploma in Advanced Computing", when: "2022" },
-    { title: "Savitribai Phule Pune University", text: "B.E. Civil, First Class with Distinction", when: "2017 to 2021" },
+    { id: "firmquote", name: "FirmQuote", status: "Live", problem: firmquote.title, what: "You write a fixed-price quote and share one link. The client says yes to that exact version, with a date on it. A later request gets its own price.", part: "Launched on Product Hunt. I count it as used only when a client opens the quote.", links: [...firmquote.links, { text: "Read the code", url: "https://github.com/kaust1495/Firmquote" }] },
+    { id: "feesathi", name: "FeeSathi", status: "Live", problem: feesathi.title, what: "One page shows who has paid and who has not. It writes the WhatsApp reminder, and the tutor checks it and sends it. Parents pay the tutor directly.", part: "I interviewed 10 tutors before I built it. Launched on Product Hunt.", links: feesathi.links },
+    { id: "leadloop", name: "LeadLoop", status: "Demo", problem: leadloop.title, what: "One QR sticker, three scans, and three weights that must agree within ±5%.", part: "I interviewed at least 5 drivers and presented it at Sankalp. No partner signed yet.", links: leadloop.links },
+    { id: "firststep", name: "FirstStep Legal AI", status: "Live", problem: "For anyone in India who has a legal problem and does not know where to start.", what: "It explains the law in plain words and names the Act and Section. It has 4 guided pathways and 3 document generators.", part: "Legal information, not advice. Not reviewed by a lawyer.", links: [{ text: "Open FirstStep", url: "https://firststeplegalai.lovable.app" }] },
+    { id: "superr", name: "SupeRR Selector", status: "Demo", problem: "Which cricketers play well when the match can still go either way?", what: "It scores 196,528 IPL and T20I balls for pressure, then ranks the players on the balls that mattered.", part: "My own analysis, open to read.", links: [{ text: "Open the demo", url: "https://rrsuper-selector.vercel.app" }, { text: "Read the code", url: "https://github.com/kaust1495/superr-selector" }] },
   ],
-};
+  also: {
+    title: "Also built",
+    list: [
+      { title: "Job Finder", text: "Searches 6 job boards and scores each job against a resume. My own tool, so it opens on a private sign-in page." },
+      { title: "FoundKit", text: "A weekly search and AI-visibility report for small sites. Built, not public." },
+      { title: "Surplus Saver", text: "A marketplace for surplus food. Prototype, not public." },
+      { title: "Java exercises", text: "My C-DAC practice code from 2022.", url: "https://github.com/kaust1495/SDMPROGRAM" },
+    ],
+  },
+  cases: {
+    title: "Case work",
+    list: [
+      { title: "goSTOPS Alibaug", text: "My own entry. Result awaited." },
+      { title: "HDFC Life, Suraksha Setu", text: "My own entry, made with AI help. Result awaited." },
+      { title: "Tata Neu", text: "A teardown of the app, done on my own." },
+    ],
+  },
+} as const;
 
-export const software = {
-  name: "Software",
-  text: "With one small laptop you could build anything, from anywhere. I wanted in. C‑DAC Pune, 2022.",
-  live: [
-    { text: "FirstStep Legal AI", url: "https://firststeplegalai.lovable.app" },
-    { text: "Job Finder", url: "https://job-finder-automation.vercel.app" },
-  ],
-};
-
-export const ending = { lines: [["Something stuck", 71, 6.662], ["on your side?", 98, 6.07], ["Tell me", 139, 4.002], ["what it is.", 118, 4.994]] as Line[] };
+export const games = {
+  title: "Two short games",
+  text: "One is about my work at the bank. The other is about the stock market, which I follow in my own time.",
+  off: "To play them, turn JavaScript on in your browser.",
+  line: {
+    title: "Find the slow step",
+    text: "You have four steps, two helpers and one minute. Work piles up in front of the slowest step. Tap that row to send help, then watch where the pile goes next.",
+    bad: "A dark ball failed a check. Tap it before it is released, or everything stops for 4 seconds.",
+    tool: "After every 9 releases you can automate one step for good, 3 times a day.",
+    steps: ["Build", "Test", "Approve", "Release"],
+    go: "Start the day", again: "Next day", left: "Seconds left", you: "You released", idle: "Nobody helping", robot: "Robot",
+    automate: "Automate one step", pick: "Now tap a step", pull: "Pull out a dark ball", help: "Send help to",
+    stop: "A failed check went out. Everything stops.",
+    won: "You beat the robot, which always helps the longest pile.", lost: "The robot did better by always helping the longest pile. Try looking one step ahead.", same: "A tie with the robot, which always helps the longest pile.",
+    why: "Help one step and the pile moves to the next one, so you have to keep looking. I did this for real at Bank of America: I mapped how a team of 11 deployed software, ranked the fixes and automated them. It saved 2.5 hours a day.",
+    note: "The steps and speeds are made up.",
+  },
+  market: {
+    title: "Can you beat doing nothing?",
+    text: "You own shares worth ₹1,00,000. The next 120 days play out in half a minute. Sell when you think it will fall, buy back when you think it will rise. The white line is your money: it goes flat while you are out. Each trade costs 0.3%.",
+    note: "The prices are made up. This is a game, not advice.",
+    go: "Start", sell: "Sell", buy: "Buy back", again: "New market", day: "Day",
+    you: "You", hold: "Doing nothing", miss: "Doing nothing, minus its 5 best days",
+    won: "You beat doing nothing.", lost: "Doing nothing did better.", same: "You held all the way, so it is a tie.",
+    score: "Markets beaten",
+    why: "Every sale needs two right guesses: when to get out and when to get back in. Miss a few of the best days, pay for each trade, and holding is hard to beat.",
+  },
+} as const;
