@@ -14,18 +14,18 @@ npm run verify   # words, types, lint, build and page metadata
 
 ## The idea
 
-Each line of type fills the room it has. His photo, or the real thing he built, takes that room away or gives it back.
+Every achievement is a thing you can look at. The words and his photo stand still. Only the thing beside the words moves, once, when it is reached.
 
-- `app/page.tsx`: the main page, nine parts in normal HTML.
-- `components/moving/scenes.ts`: how long each part lasts and how much room each line gets.
-- `components/moving/play.ts`: the movement. It is printed into the page as text and starts before React, so a slow phone does not wait for it. It must not use anything declared outside itself.
+- `app/page.tsx`: the main page in plain HTML: work, awards, skills, certificates, education, contact.
+- `components/objects.tsx`: the drawings, one for each achievement.
+- `components/Fit.tsx`: headlines in which every line fills its column. The sizes are measured once and kept in `content/copy.ts`.
+- `app/globals.css`: all styles. The normal rules are the finished picture; the rules under `.js` say where each part starts from, and only apply when the page may move.
 - `app/short/page.tsx`: everything on one still page, which also prints.
 - `content/copy.ts`: every word. Change text here.
 
 ## When nothing should move
 
-- Reduced motion: the same parts, each in its finished state.
-- Scripts off, or a window under 500 pixels high: a plain page with the same content.
+Reduced motion, or scripts off: the same page, with every drawing already finished.
 
 ## Files
 

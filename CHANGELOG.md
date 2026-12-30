@@ -4,10 +4,12 @@ Newest first.
 
 ## New site, made from scratch (branch `long-way-round`)
 
-- **One moving main page** in nine parts replaces every old page, game and widget.
+- **One main page** that scrolls normally, with its own drawing, photo or real
+  product screen for each achievement, then awards, skills, certificates and
+  education. It replaces every old page, game and widget.
+- **Words and photos never move.** Only the thing beside the words does, once.
 - **Short version** at `/short`: everything on one still page.
-- **Still versions**: reduced motion, scripts off and very low windows all get
-  the same content.
+- **Still version**: reduced motion and scripts off get the same page, finished.
 - **Three colours**: stone, navy, and cobalt blue on the one phrase or button that
   carries each screen. The page stays light in browsers that force dark colours.
 - **One font**, Roboto Flex, cut from 191 KB to 62 KB.
