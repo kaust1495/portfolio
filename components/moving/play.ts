@@ -229,7 +229,11 @@ export function play(scenes: Scene[], faces: number[]) {
         }
       }
     }
-    part.say.querySelectorAll(".results li").forEach((li, k) => li.classList.toggle("on", k === Math.round(step)));
+    // Each result has its turn: the large one is blue and gets its full line below.
+    part.say.querySelectorAll(".results li").forEach((li, k) => {
+      li.classList.toggle("on", k === Math.round(step));
+      part.lines[k].classList.toggle("blue", k === Math.round(step));
+    });
 
     // His photo. He turns as you scroll: eleven real frames from one shoot. Only moved and scaled, never laid out again.
     const left = phone ? 0 : (photoLeft / 100) * vw;

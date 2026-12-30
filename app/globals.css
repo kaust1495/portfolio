@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "each line of type fills the room it has, and he, or the thing he built, takes that room away or gives it back" · vibe: "direct, large, warm, in motion" · paper: the stone in his photo shoot · ink: his navy suit · face: Roboto Flex, its width axis does the moving · hero: the line and his photo · built 30 Dec 2026 */
-:root{color-scheme:only light;--bg:#cdc6bc;--ink:#15183a;--white:#fff/* the paper of the real product screens */;--pine:#265c42;--pine-deep:#21543c;--glass:#2f3d86;--bark:#6b4a2a;--shade:rgb(21 24 58/.26);--hair:rgb(21 24 58/.08);--face:var(--font-face),system-ui,sans-serif;--pad:clamp(18px,2.6vw,40px)}
+/* Hallmark · v2.0.0 · theme: custom · idea: "each line of type fills the room it has, and he, or the thing he built, takes that room away or gives it back" · vibe: "direct, large, warm, in motion" · paper: the stone in his photo shoot · ink: his navy suit · accent: cobalt, on one thing per screen · face: Roboto Flex, its width axis does the moving · hero: the line and his photo · built 30 Dec 2026 */
+:root{color-scheme:only light;--bg:#cdc6bc;--ink:#15183a;--blue:#2438d6;--white:#fff/* the paper of the real product screens */;--pine:#265c42;--pine-deep:#21543c;--bark:#6b4a2a;--shade:rgb(21 24 58/.26);--hair:rgb(21 24 58/.08);--face:var(--font-face),system-ui,sans-serif;--pad:clamp(18px,2.6vw,40px)}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
 html{background:var(--bg)}
@@ -12,7 +12,7 @@ p a{white-space:nowrap}
 b{font-weight:750}
 main:focus{outline:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.btn{background:var(--ink);color:var(--white);text-decoration:none;font-size:19px;padding:16px 28px}
+.btn{background:var(--blue);color:var(--white);text-decoration:none;font-size:19px;padding:16px 28px}
 .btn:focus-visible{outline-color:var(--ink)}
 .btn:active{transform:scale(.98)}
 .acts{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-weight:700}
@@ -30,6 +30,7 @@ main:focus{outline:0}
 section{order:2;display:grid;gap:28px;width:100%;max-width:calc(1240px - 2*var(--pad));margin-inline:auto}
 #opening{order:0}
 .rows{font-size:clamp(46px,9.4vw,124px);line-height:.94;font-weight:760;font-stretch:76%;letter-spacing:-.01em;max-width:11em;text-wrap:balance}
+.rows .blue{color:var(--blue)}
 .rows[aria-label]::before{content:attr(aria-label)}
 .rows[aria-label] span{display:none}
 .say{max-width:40em}
@@ -60,7 +61,7 @@ section{order:2;display:grid;gap:28px;width:100%;max-width:calc(1240px - 2*var(-
 .track .ring{position:absolute;width:12.91%;left:79.2%;top:27.82%}
 .campus svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:3.2}
 .campus .new{stroke:none;fill:url(#leaf)}
-.campus .new .w{fill:var(--glass)}
+.campus .new .w{fill:var(--blue)}
 .campus .new .t{stroke:var(--bark);stroke-width:6;fill:none}
 .campus .new>*{transform-box:fill-box;transform-origin:50% 100%}
 

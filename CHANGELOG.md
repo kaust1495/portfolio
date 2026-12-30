@@ -8,6 +8,8 @@ Newest first.
 - **Short version** at `/short`: everything on one still page.
 - **Still versions**: reduced motion, scripts off and very low windows all get
   the same content.
+- **Three colours**: stone, navy, and cobalt blue on the one phrase or button that
+  carries each screen. The page stays light in browsers that force dark colours.
 - **One font**, Roboto Flex, cut from 191 KB to 62 KB.
 - **Old addresses** are redirected. `cmdk` is gone.
 

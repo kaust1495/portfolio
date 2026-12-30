@@ -11,11 +11,11 @@ export const metadata: Metadata = routeMetadata({ path: "/" });
 const moves = { suppressHydrationWarning: true } as const;
 const campus = readFileSync("components/moving/campus.svg", "utf8");
 
-/** A headline, one line per span. With a label, the lines are only decoration and the label is what gets read out. */
-function Rows({ lines, as: Tag = "h2", label }: { lines: string[]; as?: "h1" | "h2"; label?: string }) {
+/** A headline, one line per span; the lines numbered in blue (from 0) carry the point. With a label, the lines are only decoration and the label is what gets read out. */
+function Rows({ lines, blue = [], as: Tag = "h2", label }: { lines: string[]; blue?: number[]; as?: "h1" | "h2"; label?: string }) {
   return (
     <Tag className="rows" aria-label={label} {...moves}>
-      {lines.map((line) => <span key={line} aria-hidden={label ? true : undefined} {...moves}>{line} </span>)}
+      {lines.map((line, i) => <span key={line} className={blue.includes(i) ? "blue" : undefined} aria-hidden={label ? true : undefined} {...moves}>{line} </span>)}
     </Tag>
   );
 }
@@ -32,7 +32,7 @@ export default function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("moving")` }} />
       <div className="stage">
         <section id="opening" {...moves}>
-          <Rows as="h1" lines={opening.lines} />
+          <Rows as="h1" lines={opening.lines} blue={[4]} />
           <div className="say" {...moves}>
             <p>{opening.line}</p>
             <ul className="proofs">
@@ -42,12 +42,12 @@ export default function HomePage() {
         </section>
 
         <section id="bank" {...moves}>
-          <Rows lines={bank.lines} />
+          <Rows lines={bank.lines} blue={[0]} />
           <div className="say" {...moves}><p>{bank.text}</p></div>
         </section>
 
         <section id="firmquote" {...moves}>
-          <Rows lines={firmquote.lines} />
+          <Rows lines={firmquote.lines} blue={[1]} />
           <div className="thing quote" data-thing="quote" {...moves}>
             <Picture name="quote.webp" size={[1218, 1058]} alt="FirmQuote example: a fixed price of USD 2,500 accepted by the client, with a booking page added as a USD 400 change order" />
             <Picture name="extra.png" size={[1102, 95]} alt="" className="extra" />
@@ -57,7 +57,7 @@ export default function HomePage() {
         </section>
 
         <section id="feesathi" {...moves}>
-          <Rows lines={feesathi.lines} />
+          <Rows lines={feesathi.lines} blue={[1]} />
           <div className="thing fee" data-thing="fee" {...moves}>
             <Picture name="fee.webp" size={[985, 586]} alt="FeeSathi example: Rs 2,000 still due this month from one student" className="due" />
             <Picture name="remind.webp" size={[985, 323]} alt="The ready-made WhatsApp reminder, for the tutor to review and send" className="remind" />
@@ -66,7 +66,7 @@ export default function HomePage() {
         </section>
 
         <section id="shopkar" {...moves}>
-          <Rows lines={shopkar.lines} />
+          <Rows lines={shopkar.lines} blue={[3]} />
           <div className="thing stall" data-thing="stall" {...moves}>
             <Picture name="stall.webp" size={[1600, 959]} alt="The Shopkar stall: earrings on a board, a Shopkar poster and rows of ceramics" />
           </div>
@@ -74,7 +74,7 @@ export default function HomePage() {
         </section>
 
         <section id="leadloop" {...moves}>
-          <Rows lines={leadloop.lines} />
+          <Rows lines={leadloop.lines} blue={[2]} />
           <div className="thing strip track" data-thing="track" {...moves}>
             <div {...moves}>
               <Picture name="track.webp" size={[1456, 390]} alt="LeadLoop demo: a battery goes from driver to pickup, yard and recycler gate" />
@@ -93,7 +93,7 @@ export default function HomePage() {
         </section>
 
         <section id="civil" {...moves}>
-          <Rows lines={civil.lines} />
+          <Rows lines={civil.lines} blue={[2, 3]} />
           <div className="thing strip campus" data-thing="campus" {...moves}>
             <div {...moves} dangerouslySetInnerHTML={{ __html: campus }} />
           </div>
