@@ -1,96 +1,46 @@
-import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
-import { person, github } from "@/content/profile";
-import "@/components/home/palette.css";
-import { siteTitle, siteDescription } from "@/lib/seo";
-import { CommandBar } from "@/components/CommandBar";
-import { SiteNav } from "@/components/SiteNav";
-import { AskMe } from "@/components/chat/AskMe";
-import { Buddy } from "@/components/Buddy";
-import { Hum } from "@/components/Hum";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { contact, name } from "@/content/copy";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* Four Chapters / cinematic — Fraunces for display and reading (old-style
-   serif with optical sizing), IBM Plex Mono for director's-note annotations.
-   Both are OFL-licensed and served by next/font, so the preview adds no
-   external font request. */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
-  display: "swap",
-});
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+// Roboto Flex cut to the letters, weights and widths this site uses: 62 KB instead of 191. See THIRD_PARTY_NOTICES.md.
+const face = localFont({ src: "./roboto-flex.woff2", weight: "500 760", variable: "--font-face", display: "swap", declarations: [{ prop: "font-stretch", value: "25% 151%" }] });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(person.siteUrl),
-  title: { default: siteTitle, template: `%s — ${person.name}` },
-  description: siteDescription,
-  keywords: [
-    "Kaustubh Jain",
-    "Product Manager",
-    "venture",
-    "founder's office",
-    "chief of staff",
-    "agentic AI",
-    "Masters' Union",
-    "Bank of America",
-    "0 to 1",
-  ],
-  authors: [{ name: person.name, url: person.linkedin }],
-  creator: person.name,
-  // No `alternates` or `openGraph.url` here on purpose: every route sets its
-  // own through lib/seo.ts, so nothing can inherit the homepage's URL.
-  robots: { index: true, follow: true },
-};
+const parts = [["Work", "bank"], ["Awards", "awards"], ["Skills", "skills"], ["Certificates", "certificates"], ["Education", "education"]];
+
+export const metadata: Metadata = { metadataBase: new URL(siteUrl), authors: [{ name, url: contact.linkedin }], robots: { index: true, follow: true } };
+export const viewport: Viewport = { themeColor: "#cdc6bc" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const jsonLd = {
+  const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: person.fullName,
-    alternateName: person.name,
-    url: person.siteUrl,
-    email: person.email,
-    jobTitle: "Product · Venture · Founder",
-    sameAs: [person.linkedin, github],
+    name,
+    url: siteUrl,
+    email: contact.email,
+    sameAs: [contact.linkedin, contact.github],
     address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
-    alumniOf: [
-      { "@type": "Organization", name: "Masters' Union" },
-      { "@type": "Organization", name: "Centre for Development of Advanced Computing (C-DAC)" },
-      { "@type": "Organization", name: "Savitribai Phule Pune University" },
-    ],
   };
-
   return (
-    <html lang="en" className={`${fraunces.variable} ${plexMono.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){}`,
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <a href="#main" className="skip">
-          Skip to content
-        </a>
-        <div id="nav-sentinel" aria-hidden="true" className="absolute top-0 h-[17px] w-px" />
-        <SiteNav />
-        <main id="main" tabIndex={-1} className="flex-1">
-          {children}
-        </main>
-        <Buddy />
-        <Hum />
-        <AskMe />
-        <CommandBar />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <html lang="en" className={face.variable} suppressHydrationWarning>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <header className="top">
+          {/* Plain links, because the script of the main page has to run each time that page is opened. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="name" href="/">{name}</a>
+          <nav aria-label="Parts of the page" className="parts">
+            {parts.map(([label, id]) => <a key={id} href={`/#${id}`}>{label}</a>)}
+          </nav>
+          <nav aria-label="Main">
+            <a href="/short">Short version</a>
+            <a href={contact.resume}>Resume</a>
+            <a href={`mailto:${contact.email}`}>Email</a>
+          </nav>
+        </header>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
   );
