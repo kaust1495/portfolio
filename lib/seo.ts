@@ -1,54 +1,18 @@
 import type { Metadata } from "next";
-import { person } from "@/content/profile";
+import { name, opening } from "@/content/copy";
 
-export const siteTitle = `${person.name} — engineer turned product builder`;
-export const siteDescription =
-  "Kaustubh Jain — engineer turned product builder. Three years at Bank of America shipping banking infrastructure and a governed agentic-AI prototype. Now at Masters' Union, working toward product, venture, or a company of his own.";
+export const siteUrl = "https://kaustubhjain.vercel.app";
+export const siteTitle = `${name}: ${opening.lines.join(" ")}`;
+export const siteDescription = `${opening.line} ${opening.lines.join(" ")}`;
 
-/**
- * Metadata for one route.
- *
- * Next.js inherits `alternates` and `openGraph` from the root layout untouched
- * when a route doesn't set them, and replaces them wholesale when it does. The
- * first behaviour is how five routes shipped the homepage as their canonical;
- * the second is how the case studies lost their share image. Every route goes
- * through here so canonical, og:url and the share image always name the route.
- *
- * `image` defaults to the root share image. Pass `false` for routes with a
- * colocated `opengraph-image.tsx`, which Next attaches on its own.
- */
-export function routeMetadata({
-  path,
-  title,
-  description,
-  image = "/opengraph-image",
-}: {
-  path: string;
-  title?: string;
-  description: string;
-  image?: string | false;
-}): Metadata {
-  const fullTitle = title ? `${title} — ${person.name}` : siteTitle;
-  const images = image ? [{ url: image, width: 1200, height: 630, alt: fullTitle }] : undefined;
-
+/** Metadata for one route. Each route names its own URL, so none inherits the home page's. */
+export function routeMetadata({ path, title = siteTitle }: { path: string; title?: string }): Metadata {
+  const images = [{ url: "/share.jpg", width: 1200, height: 630, alt: siteTitle }];
   return {
-    ...(title ? { title } : {}),
-    description,
+    title,
+    description: siteDescription,
     alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      url: path,
-      siteName: person.name,
-      locale: "en_IN",
-      title: fullTitle,
-      description,
-      ...(images ? { images } : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      ...(images ? { images: images.map((i) => i.url) } : {}),
-    },
+    openGraph: { type: "website", url: path, siteName: name, locale: "en_IN", title, description: siteDescription, images },
+    twitter: { card: "summary_large_image", title, description: siteDescription, images: images.map((i) => i.url) },
   };
 }

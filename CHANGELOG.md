@@ -1,6 +1,15 @@
 # Changelog
 
-The register is meant to visibly evolve. Newest first.
+Newest first.
+
+## New site, made from scratch (branch `long-way-round`)
+
+- **One moving main page** in nine parts replaces every old page, game and widget.
+- **Short version** at `/short`: everything on one still page.
+- **Still versions**: reduced motion, scripts off and very low windows all get
+  the same content.
+- **One font**, Roboto Flex, cut from 191 KB to 62 KB.
+- **Old addresses** are redirected. `cmdk` is gone.
 
 ## Public facts corrected — 29 Dec 2026 (branch `fix/public-facts`)
 
