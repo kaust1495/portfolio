@@ -18,7 +18,8 @@ export default function Motion() {
   useEffect(() => {
     if (started || !document.documentElement.classList.contains("moves")) return;
     started = true;
-    import("@/lib/motion/start").then((m) => m.start());
+    // without it the page is the plain, finished one
+    import("@/lib/motion/start").then((m) => m.start(), () => document.documentElement.classList.remove("moves", "start"));
   }, []);
   return (
     <div className="ball" aria-hidden="true">

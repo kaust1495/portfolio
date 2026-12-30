@@ -1,5 +1,7 @@
 import { missing } from "@/content/copy";
 
+export const metadata = { title: missing.title };
+
 export default function NotFound() {
   return (
     <main id="main" tabIndex={-1}>
