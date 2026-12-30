@@ -14,18 +14,20 @@ npm run verify   # words, types, lint, build and page metadata
 
 ## The idea
 
-Every achievement is a thing you can look at. The words and his photo stand still. Only the thing beside the words moves, once, when it is reached.
+One copper ball rolls down the page. When it reaches a thing, that thing does its job: the clock turns back, the shutter opens, the scales agree. It ends as the "Email me" button. The words stand still.
 
-- `app/page.tsx`: the main page in plain HTML: work, awards, skills, certificates, education, contact.
-- `components/objects.tsx`: the drawings, one for each achievement.
-- `components/Fit.tsx`: headlines in which every line fills its column. The sizes are measured once and kept in `content/copy.ts`.
-- `app/globals.css`: all styles. The normal rules are the finished picture; the rules under `.js` say where each part starts from, and only apply when the page may move.
-- `app/short/page.tsx`: everything on one still page, which also prints.
+- `app/page.tsx`: the main page in plain HTML.
+- `app/projects/page.tsx`: each product with its real screens, and the smaller builds.
+- `app/games/page.tsx` and `components/games/`: two games you can play. Their rules are in `lib/line.ts` and `lib/market.ts`.
+- `app/short/page.tsx`: the summary, everything on one still page, which also prints.
 - `content/copy.ts`: every word. Change text here.
+- `content/art.ts`: the width and height of every picture in `public/art`. Add a line when you add a picture.
+- `app/globals.css`: all styles. Colours, letter sizes and spacing are named at the top.
+- `lib/motion/`: `ball.ts` works out the ball's way down the page, `wakes.ts` what each thing does when the ball arrives, `cradle.ts` the swinging balls at the top.
 
 ## When nothing should move
 
-Reduced motion, or scripts off: the same page, with every drawing already finished.
+Reduced motion, or scripts off: the same page, with everything already in its finished place.
 
 ## Files
 

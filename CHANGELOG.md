@@ -2,6 +2,27 @@
 
 Newest first.
 
+## New look (branch `one-ball`)
+
+- **One copper ball** rolls down the page and sets each achievement going, then
+  becomes the "Email me" button. The words stand still, and
+  everything plays again on each visit. Pause turns the site into a plain, still page.
+- **Sideways rows** for the bank work, products, awards and certificates, so the
+  page is shorter. Arrows, names, swiping and the keyboard all move them.
+- **Certificates** hang as boards that move in the air. **Skills** pair a business
+  skill with a tool on two gears.
+- **New Projects page**: five products with their real screens on a computer and
+  a phone, plus the smaller builds and case work.
+- **New Games page**: a live release day, where you find the slow step and send
+  help, and a made-up stock market.
+- **A page for wrong addresses**, with a way back.
+- **Short version is now called Summary.** Same address, `/short`.
+- **More of the bank work** on the main page, and the years drawn as a chart.
+- **Three colours**: cream, navy and copper. **One font**, Hanken Grotesk, in five
+  sizes.
+- **"Email me"** is always in view and opens a letter that is already started.
+- `/work` and `/lab` now lead to Projects, `/playground` to Games.
+
 ## New site, made from scratch (branch `long-way-round`)
 
 - **One main page** that scrolls normally, with its own drawing, photo or real

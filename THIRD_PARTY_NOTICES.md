@@ -1,9 +1,9 @@
-# Roboto Flex
+# Hanken Grotesk
 
-`app/roboto-flex.woff2` is Roboto Flex, version 31 as served by Google Fonts, cut down with fontTools: basic Latin letters and signs only, weight 500 to 760, width 25 to 151, optical size 14 to 144. The letter shapes are unchanged.
-Source: https://github.com/TypeNetwork/Roboto-Flex
+The site's one font, downloaded from Google Fonts when the site is built (`app/layout.tsx`) and served from the site's own address. The letter shapes are unchanged.
+Source: https://github.com/marcologous/hanken-grotesk
 
-Copyright 2017 The Roboto Flex Project Authors (https://github.com/TypeNetwork/Roboto-Flex)
+Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

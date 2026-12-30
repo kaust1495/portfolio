@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { contact, name } from "@/content/copy";
+import { Hanken_Grotesk } from "next/font/google";
+import Motion from "@/components/Motion";
+import Pause from "@/components/Pause";
+import Tabs from "@/components/Tabs";
+import { contact, mailto, name } from "@/content/copy";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-// Roboto Flex cut to the letters, weights and widths this site uses: 62 KB instead of 191. See THIRD_PARTY_NOTICES.md.
-const face = localFont({ src: "./roboto-flex.woff2", weight: "500 760", variable: "--font-face", display: "swap", declarations: [{ prop: "font-stretch", value: "25% 151%" }] });
-
-const parts = [["Work", "bank"], ["Awards", "awards"], ["Skills", "skills"], ["Certificates", "certificates"], ["Education", "education"]];
+const face = Hanken_Grotesk({ subsets: ["latin"], variable: "--face", display: "swap" });
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl), authors: [{ name, url: contact.linkedin }], robots: { index: true, follow: true } };
-export const viewport: Viewport = { themeColor: "#cdc6bc" };
+export const viewport: Viewport = { themeColor: "#f1ebe0" };
+
+// Before the first paint: motion only where it is welcome and not paused earlier in this visit, and the entrance only on the main page.
+const moves = `if(matchMedia("(prefers-reduced-motion:no-preference)").matches){let s;try{s=sessionStorage.getItem("still")}catch{}document.documentElement.classList.add(...(s?["still"]:location.pathname==="/"&&!location.hash?["moves","start"]:["moves"]))}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const person = {
@@ -24,22 +27,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
   return (
     <html lang="en" className={face.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: moves }} /></head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <header className="top">
-          {/* Plain links, because the script of the main page has to run each time that page is opened. */}
+          {/* Plain links, because the motion script has to start afresh on each page. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="name" href="/">{name}</a>
-          <nav aria-label="Parts of the page" className="parts">
-            {parts.map(([label, id]) => <a key={id} href={`/#${id}`}>{label}</a>)}
-          </nav>
-          <nav aria-label="Main">
-            <a href="/short">Short version</a>
-            <a href={contact.resume}>Resume</a>
-            <a href={`mailto:${contact.email}`}>Email</a>
-          </nav>
+          <nav aria-label="Main"><Tabs /></nav>
+          <Pause />
+          <details className="menu"><summary>Menu</summary><nav aria-label="Main"><Tabs /></nav></details>
+          <a className="btn" href={mailto}>Email me</a>
         </header>
         {children}
+        <svg className="rail all" aria-hidden="true" />
+        <Motion />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
