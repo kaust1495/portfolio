@@ -1,5 +1,5 @@
 /* Hallmark · v2.0.0 · theme: custom · idea: "each line of type fills the room it has, and he, or the thing he built, takes that room away or gives it back" · vibe: "direct, large, warm, in motion" · paper: the stone in his photo shoot · ink: his navy suit · face: Roboto Flex, its width axis does the moving · hero: the line and his photo · built 30 Dec 2026 */
-:root{--bg:#cdc6bc;--ink:#15183a;--white:#fff/* the paper of the real product screens */;--pine:#265c42;--pine-deep:#21543c;--glass:#2f3d86;--bark:#6b4a2a;--shade:rgb(21 24 58/.26);--hair:rgb(21 24 58/.08);--face:var(--font-face),system-ui,sans-serif;--pad:clamp(18px,2.6vw,40px)}
+:root{color-scheme:only light;--bg:#cdc6bc;--ink:#15183a;--white:#fff/* the paper of the real product screens */;--pine:#265c42;--pine-deep:#21543c;--glass:#2f3d86;--bark:#6b4a2a;--shade:rgb(21 24 58/.26);--hair:rgb(21 24 58/.08);--face:var(--font-face),system-ui,sans-serif;--pad:clamp(18px,2.6vw,40px)}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
 html{background:var(--bg)}
