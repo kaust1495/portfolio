@@ -9,7 +9,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const SITE = "https://kaustubhjain.vercel.app";
+const SITE = "https://www.kaustubhjain.me";
 const OUT = join(process.cwd(), ".next", "server", "app");
 const MANIFEST = join(process.cwd(), ".next", "prerender-manifest.json");
 
