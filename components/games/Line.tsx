@@ -15,6 +15,10 @@ export default function Line() {
   const [hud, setHud] = useState(still), [armed, setArmed] = useState(false);
   useEffect(() => { const g = game.current = play(board.current!, setHud); return g.end; }, []);
   const playing = hud.mode === "play", done = hud.mode === "done", ready = playing && hud.tools > 0;
+  // a tap meant for the last second must not start the next day and wipe the result
+  const ended = useRef(0);
+  useEffect(() => { if (done) ended.current = performance.now(); }, [done]);
+  const start = () => { if (done && performance.now() - ended.current < 900) return; setArmed(false); game.current!.start(); };
   const tap = (i: number) => { if (game.current!.tap(i, armed && ready)) setArmed(false); };
   const say = done ? (hud.you > hud.robot ? t.won : hud.you < hud.robot ? t.lost : t.same) : hud.stop && playing ? t.stop : armed && ready ? t.pick : "";
 
@@ -34,7 +38,7 @@ export default function Line() {
             <Art n="gear-small" className="hand" /><Art n="gear-small" className="hand" />
           </div>
           <div aria-hidden="true">{Array.from({ length: SLOTS }, (_, i) => <i key={i} className="bead" />)}</div>
-          {!playing && <button type="button" className="btn" autoFocus={done} onClick={() => { setArmed(false); game.current!.start(); }}>{done ? t.again : t.go}</button>}
+          {!playing && <button type="button" className="btn" autoFocus={done} onClick={start}>{done ? t.again : t.go}</button>}
         </div>
         <p className="tell" role="status">{say}</p>
         <p className="acts">
@@ -137,10 +141,13 @@ function play(el: HTMLElement, show: (h: typeof still) => void) {
       if (!near || near.far > Math.max(26, size * .8)) return false;
       leave(near.id, true); pull(me, near.id);
       // the same press must not also send help
-      el.addEventListener("click", (c) => { c.stopPropagation(); c.preventDefault(); }, { capture: true, once: true });
+      const eat = (c: Event) => { c.stopPropagation(); c.preventDefault(); }, once = () => setTimeout(() => el.removeEventListener("click", eat, true), 60);
+      el.addEventListener("click", eat, true);
+      addEventListener("pointerup", once, { once: true }); addEventListener("pointercancel", once, { once: true });
       return true;
     },
-    pullOne: () => { const b = failed(me)[0]; if (b) { leave(b.id, true); pull(me, b.id); } },
+    // the one closest to going out
+    pullOne: () => { const b = [...me.rows].reverse().flat().find((n) => n.bad); if (b) { leave(b.id, true); pull(me, b.id); } },
     end: () => { gone = true; size0.disconnect(); wait.disconnect(); },
   };
 }

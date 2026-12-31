@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { games } from "@/content/copy";
 import { DAYS, market, START, trade, without, worth, type Day, type Purse } from "@/lib/market";
 
@@ -7,7 +7,8 @@ const t = games.market, whole: Purse = { shares: START / 100, cash: 0 };
 type State = { days: Day[]; n: number; me: Purse; deals: number[]; line: number[]; won: number; played: number };
 const first: State = { days: [], n: 0, me: whole, deals: [], line: [], won: 0, played: 0 };
 const next = (s: State, a: Day[] | "day" | "trade"): State => {
-  if (a === "trade") return { ...s, me: trade(s.me, s.days[s.n - 1].close), deals: [...s.deals, s.n - 1] };
+  // one trade a day, so a double tap does not sell and buy back at once
+  if (a === "trade") return !s.n || s.n >= DAYS || s.deals.at(-1) === s.n - 1 ? s : { ...s, me: trade(s.me, s.days[s.n - 1].close), deals: [...s.deals, s.n - 1] };
   if (a !== "day") return { ...first, days: a, n: 1, line: [worth(whole, a[0].close)], won: s.won, played: s.played };
   if (s.n >= DAYS) return s;
   const line = [...s.line, worth(s.me, s.days[s.n].close)];
@@ -27,6 +28,11 @@ export default function Market() {
   const [s, act] = useReducer(next, first);
   const playing = s.n > 0 && s.n < DAYS, done = s.n === DAYS;
   useEffect(() => { if (playing) { const timer = setInterval(() => act("day"), 250); return () => clearInterval(timer); } }, [playing]);
+
+  // a tap meant for the last day must not start a new market and wipe the result
+  const ended = useRef(0);
+  useEffect(() => { if (done) ended.current = performance.now(); }, [done]);
+  const go = () => { if (!done || performance.now() - ended.current > 900) act(market()); };
 
   const days = s.n ? s.days.slice(0, s.n) : poster, money0 = s.line.map((v) => v / START * 100), low = Math.min(...days.map((d) => d.low), ...money0) * .98, high = Math.max(...days.map((d) => d.high), ...money0) * 1.02;
   const x = (i: number) => (i + .5) * step, y = (v: number) => (H - (v - low) / (high - low) * H).toFixed(1);
@@ -58,7 +64,7 @@ export default function Market() {
         <p className="acts">
           {playing
             ? <button key="deal" type="button" className="btn" autoFocus onClick={() => act("trade")}>{held ? t.sell : t.buy}</button>
-            : <button key="go" type="button" className="btn" onClick={() => act(market())}>{done ? t.again : t.go}</button>}
+            : <button key="go" type="button" className="btn" onClick={go}>{done ? t.again : t.go}</button>}
         </p>
       </div>
       <div className="words">
