@@ -110,10 +110,10 @@ export function ball(wake: (el: HTMLElement) => void) {
     const st = $(".stand", part)!, b = flat(st), thing = $("[data-wake]", part)!, q = flat(thing), h = b.t + b.h;
     down(h + 4 - r, h - V * .86, (u) => { if (u > .45) wake(thing); }); across(h - V * .52, [{ el: thing, x: q.l + q.w / 2 }], false);
   };
-  // the parts of the campus come up one by one, each with its line, and go again when the page is scrolled back
+  // the day on the campus starts when the ball is beside it
   const campusPart = (part: HTMLElement) => {
-    const b = flat($(".site", part)!), x = gutter(), y0 = y, y1 = b.t + b.h, layers = [1, 2, 3, 4].map((n) => $$(`.s${n}, [data-step="${n}"]`, part));
-    leg(b.t + b.h * .5 - V * .46, rail(`M${x} ${y0}L${x} ${y1}`), (u) => layers.forEach((l, i) => l.forEach((el) => el.classList.toggle("on", u > .42 + i * .13)))); y = y1;
+    const b = flat($(".site", part)!), x = gutter(), y0 = y, y1 = b.t + b.h, site = $(".site", part)!;
+    leg(b.t + b.h * .5 - V * .46, rail(`M${x} ${y0}L${x} ${y1}`), (u) => { if (u > .3) wake(site); }); y = y1;
   };
   // on a phone the chart is wider than the screen: the ball rolls along its ground, and he steps into each picture as it comes into view
   const flatPart = (part: HTMLElement) => {

@@ -18,7 +18,8 @@ export default function End() {
           <blockquote cite={ending.quote.from}><p>{ending.quote.lines.map((l) => <span key={l}>{l} </span>)}</p></blockquote>
           <figcaption>{ending.quote.by}</figcaption>
         </figure>
-        <p>{ending.quote.mine}</p>
+        <h3>{ending.quote.mine}</h3>
+        <dl className="traced">{ending.quote.how.map(([what, text]) => <div key={what}><dt>{what}</dt><dd>{text}</dd></div>)}</dl>
       </div>
     </section>
   );
