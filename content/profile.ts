@@ -251,3 +251,12 @@ export const marqueeWords = [
   "platform migration",
   "shipping in public",
 ];
+
+// Quotes shown at the foot of the homepage. Keep attributions to what is verifiable.
+export const quotes = [
+  { text: "A complex system that works is invariably found to have evolved from a simple system that worked.", by: "John Gall, Systemantics" },
+  { text: "There is nothing so useless as doing efficiently that which should not be done at all.", by: "Peter Drucker" },
+  { text: "Make the change easy, then make the easy change.", by: "Kent Beck" },
+  { text: "The only way to go fast is to go well.", by: "Robert C. Martin" },
+  { text: "The map is not the territory.", by: "Alfred Korzybski" },
+] as const;

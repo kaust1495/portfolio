@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hero, person } from "@/content/profile";
+import { hero, person, quotes } from "@/content/profile";
 import { FadeIn } from "@/components/FadeIn";
 import { NowStrip } from "./NowStrip";
 import { RecentBuilds } from "./RecentBuilds";
@@ -253,6 +253,16 @@ export function Home() {
             <Link href="/playground" className="link">The playground — founder games and more</Link>
           </div>
         </FadeIn>
+      </section>
+
+      <section className="wrap mt-16" aria-label="Quotes">
+        <ul className="grid gap-3 text-sm" style={{ color: "var(--muted)" }}>
+          {quotes.map((q) => (
+            <li key={q.text}>
+              “{q.text}” <span style={{ color: "var(--faint)" }}>— {q.by}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <footer
