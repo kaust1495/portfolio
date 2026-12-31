@@ -1,21 +1,42 @@
 import { $, $$, clamp, isPaused, live, look, run, watch } from "./loop";
 
+/** The campus film starts here on each visit, and goes round from night to morning after that. */
+const MORNING = 1.1;
+
+/** A silent film that goes round. It loads when the page comes near it. */
+const film = (el: HTMLElement, files: string[]) => {
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, playsInline: true, loop: true, preload: "none" });
+  v.setAttribute("aria-hidden", "true");
+  for (const f of files) { const s = document.createElement("source"); s.type = `video/${f.split(".")[1]}`; s.src = `/art/${f}`; v.append(s); }
+  const near = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) { near.disconnect(); v.preload = "auto"; v.load(); } }, { rootMargin: "1200px" });
+  near.observe(el);
+  return v;
+};
+
 /** What a thing does each time it comes on. Everything else only gets the class "on" and moves in CSS. */
 const own: Record<string, (el: HTMLElement) => () => void> = {
   // the still cup is swapped for a film of it turning, once that has loaded
   quiz: (el) => {
-    const img = $(".cup", el)!, v = document.createElement("video");
+    const img = $(".cup", el)!, v = film(el, ["cup.mp4", "cup.webm"]);
     let on = false;
-    Object.assign(v, { className: "cup", muted: true, playsInline: true, loop: true, preload: "none", width: 720, height: 760 });
+    Object.assign(v, { className: "cup", width: 720, height: 760 });
     v.defaultPlaybackRate = v.playbackRate = .7;
-    v.setAttribute("aria-hidden", "true");
-    for (const x of ["mp4", "webm"]) { const s = document.createElement("source"); s.type = `video/${x}`; s.src = `/art/cup.${x}`; v.append(s); }
     const go = () => { if (!on || !v.isConnected) return; if (live(el)) v.play().catch(() => {}); else v.pause(); };
     v.addEventListener("canplay", () => { if (on && img.isConnected) { img.replaceWith(v); go(); } });
-    const near = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) { near.disconnect(); v.preload = "auto"; v.load(); } }, { rootMargin: "1200px" });
-    near.observe(el);
     watch(el, go);
     return () => { on = true; if (v.readyState > 2) { img.replaceWith(v); go(); } };
+  },
+
+  // one day on the campus plays over its picture. When the engineer gets to a part, its label comes up there and its number lights up in the list. Paused, the picture, the numbers and the whole list stay
+  campus: (el) => {
+    const part = el.closest("section")!, nums = $$("[data-step]", part), v = film(el, [innerWidth <= 600 ? "campus-s.mp4" : "campus.mp4"]);
+    const go = () => { if (live(el) && el.classList.contains("on")) v.play().catch(() => {}); else v.pause(); };
+    v.addEventListener("playing", () => part.classList.add("plays"));
+    v.addEventListener("timeupdate", () => { const n = [.11, .285, .56, .8].filter((k) => v.currentTime >= k * v.duration).length; nums.forEach((i) => i.classList.toggle("on", i.dataset.step === String(n))); });
+    watch(el, () => { go(); if (isPaused()) part.classList.remove("plays"); });
+    $("img", el)!.after(v);
+    return () => { v.currentTime = MORNING; go(); };
   },
 
   silver: (el) => swings(el, .75, 3900),

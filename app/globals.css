@@ -362,13 +362,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .ready .now { clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease); }
 .ready .on .now { clip-path: inset(0); }
 
-/* the campus from his paper: what stands stays, and each part is set on it as its line comes up */
-.site { width: 100%; aspect-ratio: 1300/794; }
-.moves .site img.on { animation: land .7s cubic-bezier(.3,1.3,.5,1) both; }
-@keyframes land { from { opacity: 0; transform: translateY(-14%); } }
-.ready .site :is(img:not(:first-child), .tag):not(.on) { opacity: 0; }
-.site .tag { transition: opacity .3s .3s; }
-.ready #education .steps li:not(.on)::before { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+/* the campus from his paper. A film of one day plays over the picture, with one label at a time. While it moves the list beside it is short, because the labels say the rest */
+.site { width: 100%; aspect-ratio: 1200/732; }
+.site video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; mask-image: linear-gradient(transparent, var(--navy) 12%); }
+.plays .site video { opacity: 1; }
+.plays .site .tag { opacity: 0; }
+.pop { position: absolute; z-index: 3; left: var(--x); top: var(--y); width: max-content; max-width: min(370px, 57%); text-wrap: balance; padding: 10px 14px; border-radius: 10px; background: var(--paper); color: var(--navy); font-size: var(--xs); line-height: 1.4; box-shadow: 0 10px 24px var(--dim); translate: calc(var(--x) * -1) calc(-100% - 12px); transform-origin: var(--x) calc(100% + 10px); opacity: 0; scale: .7; transition: opacity .15s, scale .15s; }
+.pop b { display: block; }
+.pop::after { content: ""; position: absolute; left: var(--x); top: 100%; width: 20px; height: 10px; translate: -50% -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.plays .pop.on { opacity: 1; scale: 1; transition: opacity .2s, scale .5s cubic-bezier(.3,1.5,.5,1); }
+.moves #education .steps { grid-template-columns: repeat(2, max-content); gap: 12px 28px; align-items: center; }
+.moves #education .steps li { min-height: 32px; display: grid; align-items: center; }
+.moves #education .steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plays .steps li:not(.on)::before { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
 .duo.wide { grid-template-columns: minmax(0,1fr) minmax(0,680px); }
 
 /* a business skill and a tool turn together, and the work comes out on top */
@@ -433,7 +439,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .saying blockquote span { display: block; }
 .saying blockquote span:nth-child(2) { color: var(--clay); padding-left: .6em; }
 .saying figcaption { margin-top: 24px; padding-top: 16px; border-top: 1px solid currentColor; font-size: var(--xs); }
-.saying > p { margin-top: 24px; font-size: var(--s); }
+.saying h3 { margin: 32px 0 8px; font-size: var(--s); }
+.saying .traced { margin: 0; font-size: var(--xs); }
+.saying .traced div:last-child dd { color: inherit; font-weight: 500; }
 .end h2 { max-width: 13em; margin-bottom: 24px; }
 /* one problem from start to finish; the result is the line to remember */
 .traced { margin: 0 0 32px; max-width: 460px; font-size: var(--s); }
@@ -566,6 +574,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .thing { margin-bottom: 32px; }
   .quiet { grid-template-columns: minmax(0,1fr); }
   .duo, .duo.wide { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .moves .duo.wide { gap: 44px; }
+  .site { width: 108%; margin-left: -5%; }
   .head :is(h1, h2) { flex: 1; min-width: 0; }
   .words p, .steps { max-width: calc(100% - 14px); }
   .steps { gap: 12px; }

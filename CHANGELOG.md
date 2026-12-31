@@ -2,6 +2,16 @@
 
 Newest first.
 
+## A campus that explains itself, and a quote that is lived (branch `quote-and-campus`)
+
+- **The campus section** now shows how the paper is explained, not only that it was
+  written. A realistic 3D model plays through one day in 15 seconds. A small
+  engineer walks from part to part, and a label comes up at each one.
+- The section is shorter. With motion off, a still picture and the whole list say
+  the same.
+- **Under the closing quote**, "How I do it" answers each of its three lines with
+  something that was done.
+
 ## Bootcamp date (branch `bootcamp-date`)
 
 - The Google Gen AI Exchange Bootcamp now has its date, May 2025, on the resume and on the certificate.

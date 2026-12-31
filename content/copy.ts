@@ -150,8 +150,13 @@ export const certificates = {
 /* The numbers are the ones in the published paper. */
 export const civil = {
   name: "Education",
-  title: "My published paper: making an existing campus green without rebuilding it",
-  text: "I studied civil engineering in Pune, 2017 to 2021. With three classmates and our professor I worked out what could be added to a campus that already stands.",
+  title: "A research paper, explained in 15 seconds",
+  text: "I can take something technical and make it clear to anyone. This is the paper I published with three classmates and our professor, on making an existing campus green. I used AI tools to turn it into a 3D model you can follow.",
+  // the summary page
+  study: {
+    title: "My published paper: making an existing campus green without rebuilding it",
+    text: "I studied civil engineering in Pune, 2017 to 2021. With three classmates and our professor I worked out what could be added to a campus that already stands.",
+  },
   steps: [
     { title: "Solar panels", text: "60 kW on 5,000 sq ft of roof" },
     { title: "Rain tank", text: "Stores the rain that falls on the roofs" },
@@ -175,7 +180,12 @@ export const ending = {
     lines: ["Go see,", "ask why,", "show respect."],
     by: "Fujio Cho, former chairman of Toyota",
     from: "https://www.lean.org/the-lean-post/articles/how-to-go-to-the-gemba-go-see-ask-why-show-respect",
-    mine: "My version: I asked 10 tutors before I built FeeSathi, and at least 5 drivers before LeadLoop.",
+    mine: "How I do it",
+    how: [
+      ["Go see", "I interviewed 10 tutors before I built FeeSathi"],
+      ["Ask why", "I traced failing releases to servers that no longer matched"],
+      ["Show respect", "In Helix, a proof of concept, the engineer has the final say"],
+    ],
   },
 };
 

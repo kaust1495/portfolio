@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Art, { vars } from "@/components/Art";
 import End from "@/components/End";
@@ -113,10 +114,9 @@ export default function Home() {
       <section className="hung navy" id="education" data-run="campus">
         <div className="duo wide">
           <div className="words"><h2>{civil.title}</h2><p>{civil.text}</p><Steps list={civil.steps} /><p className="acts"><a className="btn" href={civil.link.url}>{civil.link.text}</a></p></div>
-          <div className="site stack" role="img" aria-label="A model of a campus. The buildings stay; solar panels, a rain tank, a water filter with gardens and a biogas dome are added to them.">
-            <Art n="campus-base" />
-            {([["sun1", 1], ["sun2", 1], ["tank", 2], ["filter", 3], ["green", 3], ["dome", 4]] as const).map(([l, step]) => <Art key={l} n={`campus-${l}`} className={`s${step}`} />)}
-            <Tag n={1} x={22.5} y={23} /><Tag n={2} x={36} y={60} /><Tag n={3} x={57} y={50} /><Tag n={4} x={84} y={32} />
+          <div className="site stack" data-wake="campus" role="img" aria-label="A model of a campus through one day. An engineer walks from part to part: the sun moves over solar panels, rain fills a tank, used water runs through a filter to the garden, and gas lifts a biogas dome that feeds a stove.">
+            <Art n="campus" />
+            {([[24.5, 26], [35.3, 56], [55, 51], [81.4, 36]] as const).map(([x, y], i) => <Fragment key={x}><Tag n={i + 1} x={x} y={y} /><span className="pop" data-step={i + 1} style={vars({ "--x": `${x}%`, "--y": `${y}%` })}><b>{civil.steps[i].title}</b>{civil.steps[i].text}</span></Fragment>)}
           </div>
         </div>
       </section>

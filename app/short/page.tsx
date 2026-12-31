@@ -41,7 +41,7 @@ export default function ShortPage() {
         <h2>{certificates.name}</h2>
         <ul>{certificates.list.map((c) => <li key={c.title}><b>{c.title}.</b> {c.by} ({c.when}). {c.text}.</li>)}<li><b>{certificates.more.name}.</b> {certificates.more.text}</li></ul>
       </article>
-      <article><h2>{civil.name}</h2><div><h3>{civil.title}</h3><p>{civil.text} <a href={civil.link.url}>{civil.link.text}</a></p><ul>{years.list.map((y) => <li key={y.year}><b>{y.title}.</b> {y.role}, {y.when}.</li>)}</ul></div></article>
+      <article><h2>{civil.name}</h2><div><h3>{civil.study.title}</h3><p>{civil.study.text} <a href={civil.link.url}>{civil.link.text}</a></p><ul>{years.list.map((y) => <li key={y.year}><b>{y.title}.</b> {y.role}, {y.when}.</li>)}</ul></div></article>
       <article><h2>{projects.also.title}</h2><ul>{[...projects.list.slice(3).map((p) => ({ title: p.name, text: `${p.what} ${p.part}` })), ...projects.also.list, ...projects.cases.list].map((g) => <li key={g.title}><b>{g.title}.</b> {g.text}</li>)}</ul></article>
       </div>
       <End />
