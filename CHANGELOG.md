@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Bootcamp date (branch `bootcamp-date`)
+
+- The Google Gen AI Exchange Bootcamp now has its date, May 2025, on the resume and on the certificate.
+
 ## Rows that never stop (branch `rows-always-move`)
 
 - **All four rows move all the time**, about five times faster. The products row had
