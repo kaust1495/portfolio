@@ -138,7 +138,7 @@ export const certificates = {
   name: "Certificates",
   list: [
     { title: "Forward Program", by: "McKinsey.org", when: "June 2026", text: "Structured problem solving, communication and digital tools", url: "https://www.mckinsey.org/our-programs/forward/overview" },
-    { title: "Gen AI Exchange Bootcamp", by: "Google Cloud and Hack2skill", when: "Attended in Ahmedabad", text: "Generative AI use cases on Google Cloud", url: "https://hack2skill.com/event/genaiexchangeprogram" },
+    { title: "Gen AI Exchange Bootcamp", by: "Google Cloud and Hack2skill", when: "Attended in Ahmedabad, May 2025", text: "Generative AI use cases on Google Cloud", url: "https://hack2skill.com/event/genaiexchangeprogram" },
     { title: "GitHub Copilot and Prompting", by: "Bank of America courses", when: "May and December 2025", text: "Writing code with an AI assistant, and prompt design" },
     { title: "Secure App Development", by: "Bank of America courses", when: "April to July 2025", text: "With Threat Modeling and Cryptographic Standard" },
     { title: ".NET Core", by: "Bank of America course", when: "May 2024", text: "40 hours on services for large companies" },
