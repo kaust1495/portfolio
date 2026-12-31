@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { name, opening } from "@/content/copy";
 
-export const siteUrl = "https://kaustubhjain.vercel.app";
+export const siteUrl = "https://www.kaustubhjain.me";
 export const siteTitle = `${name}: ${opening.title.join(" ")}`;
 export const siteDescription = `${opening.line} ${opening.title.join(" ")}`;
 

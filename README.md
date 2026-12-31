@@ -1,6 +1,6 @@
 # Kaustubh Jain: portfolio
 
-Personal site. Next.js (App Router) and TypeScript, one stylesheet, deployed on Vercel: https://kaustubhjain.vercel.app
+Personal site. Next.js (App Router) and TypeScript, one stylesheet, deployed on Vercel: https://www.kaustubhjain.me
 
 ## Develop
 
