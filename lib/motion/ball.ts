@@ -14,6 +14,8 @@ const flat = (el: Element, to: Element = document.body): Flat => {
   return { l: a.left - b.left, t: a.top - b.top, w: a.width, h: a.height };
 };
 const ease = (k: number) => 1 - (1 - clamp(k)) ** 3;
+/** A thing and the middle of it. Rows go round by themselves, so where it is gets read when the ball asks. */
+const mid = (el: HTMLElement) => ({ el, get x() { const q = flat(el); return q.l + q.w / 2; } });
 const pinned = (el: Element) => getComputedStyle(el).position === "sticky";
 
 export function ball(wake: (el: HTMLElement) => void) {
@@ -58,7 +60,7 @@ export function ball(wake: (el: HTMLElement) => void) {
       const b = flat(t), h = Math.round(hang ? b.t : b.t + b.h);
       let last = list[list.length - 1];
       if (!last || Math.abs(last.y - h) > 40) list.push(last = { y: h, row: [] });
-      last.row.push({ el: item(t), x: b.l + b.w / 2 });
+      last.row.push(mid(item(t)));
     });
     list.forEach(({ y: h, row }) => { down(hang ? h + 3 : h + 4 - r, h - V * (hang ? .62 : .82)); across(h - V * (hang ? .28 : .46), row, false); });
   };
@@ -67,7 +69,8 @@ export function ball(wake: (el: HTMLElement) => void) {
   const build = () => {
     W = root.clientWidth; V = innerHeight; H = $(".top")!.offsetHeight; r = dot.offsetWidth / 2; legs = []; s = 0; side = 1; $$(".rail").forEach((svg) => svg.replaceChildren());
     const pad = flat($(".measure")!).l;
-    left = W > 900 ? Math.max(r + 4, pad / 2) : 4; right = W > 900 ? Math.min(W - 10, W - pad + 40) : W - 4;
+    // far enough in for the whole ball to be on the screen
+    left = W > 900 ? Math.max(r + 4, pad / 2) : r; right = W - left;
     const max = root.scrollHeight - V;
 
     if (home) opening(home);
@@ -76,6 +79,9 @@ export function ball(wake: (el: HTMLElement) => void) {
     for (const part of $$("[data-run]")) ({ rows: shelfPart, hung: hungPart, stand: standPart, deck: deckPart, climb: climbPart, campus: campusPart })[part.dataset.run as "rows"](part);
 
     if (btn) {
+      // the quote stands on the right, so a ball that comes down that side goes over to the left first
+      const end = top(btn.closest("section")!) + 44;
+      if (side > 0 && W > 600) cross(end, Math.min(end - V * .7, max - 200));
       const b = flat(btn), by = b.t + b.h / 2, x = gutter(), k = Math.min(90, (by - y) * .5), edge = side > 0 ? b.l + b.w - r : b.l + r;
       btn.style.setProperty("--hit", side > 0 ? "100%" : "0%");
       const at = side > 0 || W > 900 ? rail(`M${x} ${y}L${x} ${by - k}Q${x} ${by} ${x - side * k} ${by}L${edge} ${by}`) : rail(`M${x} ${y}L${x} ${by}L${edge} ${by}`);
@@ -99,7 +105,7 @@ export function ball(wake: (el: HTMLElement) => void) {
   // the products stand side by side on one board. The ball rolls along it and starts whichever is in view
   const deckPart = (part: HTMLElement) => {
     const b = flat($(".track", part)!), h = b.t + b.h;
-    down(h + 4 - r, h - V * .84); across(h - V * .5, $$("[data-wake]", part).map((el) => { const q = flat(el); return { el, x: q.l + q.w / 2 }; }), false);
+    down(h + 4 - r, h - V * .84); across(h - V * .5, $$("[data-wake]", part).map(mid), false);
   };
   const standPart = (part: HTMLElement) => {
     const st = $(".stand", part)!, b = flat(st), thing = $("[data-wake]", part)!, q = flat(thing), h = b.t + b.h;

@@ -18,9 +18,9 @@ export const tabs = [
 ];
 
 export const opening = {
-  title: ["I find the slow step", "and fix it."],
-  line: "Civil engineer first, then 3 years 4 months in software at Bank of America. Now I build and launch my own products.",
-  hint: "Push one ball and the whole row moves. Fixing one slow step works the same way.",
+  title: ["Hand me the problem.", "I’ll bring back the result."],
+  line: "At Bank of America I coordinated 5 teams, traced why releases were failing and cut deployment lag by about 40%. I have also taken two products from idea to launch.",
+  hint: "Pull one ball and the far one swings out. A problem goes in, a result comes out.",
   proofs: [
     { to: "bank", big: "2.5 hours a day", text: "saved for a team of 11 at Bank of America, by automating deployments" },
     { to: "awards", big: "2nd Runner-up", text: "at Sankalp 2026, a climate contest with 17,000+ registrations" },
@@ -85,8 +85,7 @@ export const leadloop = {
   name: "LeadLoop", status: "Demo",
   title: "Follows a dead e-rickshaw battery from pickup to the recycler.",
   text: "Each battery gets a QR sticker. It is scanned and weighed at three points, and the weights must agree within ±5%, so a missing or swapped battery shows up. I interviewed at least 5 drivers first.",
-  label: "No partner signed yet. I am still working out if it can be a business.",
-  stops: ["Pickup", "Yard", "Recycler"],
+  label: "No partner signed yet. I am still working out if it can be a business. The screens show sample data.",
   links: [{ text: "Open the demo", url: "https://robinhood-leadloop.vercel.app" }],
 } as const;
 
@@ -164,7 +163,23 @@ export const civil = {
 
 export const missing = { title: "There is no page at this address.", link: "Go to the first page" };
 
-export const ending = { title: "Hiring, or building something I could help with? Write to me." };
+export const ending = {
+  title: "Have a problem that needs an owner? Hand it to me.",
+  traced: [
+    ["Problem", "Releases were failing at Bank of America"],
+    ["Root cause", "The servers no longer matched"],
+    ["Fix", "I moved 50+ servers to one setup"],
+    ["Result", "About 40% less deployment lag"],
+  ],
+  quote: {
+    text: "The person that turns over the most rocks wins the game.",
+    by: "Peter Lynch, investor",
+    from: "https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html",
+    mine: "My version: I asked 10 tutors before I built FeeSathi, and at least 5 drivers before LeadLoop.",
+  },
+};
+
+export const motion = { name: "This page moves as you scroll", keep: "Keep it moving", still: "Read it still" };
 
 export const projects = {
   title: "Things I have built",

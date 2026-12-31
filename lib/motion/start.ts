@@ -1,6 +1,7 @@
 import { ball } from "./ball";
 import { cradle } from "./cradle";
 import { $, $$, setPaused } from "./loop";
+import { revolve } from "./rows";
 import { wakes } from "./wakes";
 
 const root = document.documentElement;
@@ -9,6 +10,7 @@ let again: (() => void) | undefined;
 export function start() {
   if (again) return;
   if ($(".cradle")) cradle();
+  $$(".track:not(.chart)").forEach(revolve);
   const { wake, replay } = wakes(), fresh = $(".measure") ? ball(wake) : () => {};
   again = () => { fresh(); replay(); };
 }
@@ -20,7 +22,8 @@ export function toggle() {
   root.classList.toggle("still", still);
   root.classList.remove("start");
   root.classList.toggle("moves", !still);
-  root.classList.toggle("ready", !still);
+  // a page without the ball never gets ready: its button is filled from the start
+  root.classList.toggle("ready", !still && !!$(".measure"));
   try { if (still) sessionStorage.setItem("still", "1"); else sessionStorage.removeItem("still"); } catch { /* private windows may refuse; the choice then lasts for this page */ }
   if (!still) { if (again) again(); else start(); }
   if (part) scrollTo({ top: scrollY + part.getBoundingClientRect().top - was, behavior: "instant" });

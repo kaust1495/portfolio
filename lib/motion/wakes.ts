@@ -1,4 +1,4 @@
-import { $, $$, clamp, isPaused, live, look, mix, run, watch } from "./loop";
+import { $, $$, clamp, isPaused, live, look, run, watch } from "./loop";
 
 /** What a thing does each time it comes on. Everything else only gets the class "on" and moves in CSS. */
 const own: Record<string, (el: HTMLElement) => () => void> = {
@@ -33,7 +33,7 @@ const own: Record<string, (el: HTMLElement) => () => void> = {
       leaf.style.transform = `perspective(900px) rotateX(${b.toFixed(4)}rad) rotate(${a.toFixed(4)}rad)`;
       return on || Math.abs(a) + Math.abs(va) + Math.abs(b) + Math.abs(vb) > .002;
     };
-    rail.addEventListener("scroll", () => { const d = rail.scrollLeft - was; was += d; va = clamp(va + d * .004, -.6, .6); }, { passive: true });
+    rail.addEventListener("scroll", () => { const d = rail.scrollLeft - was; was += d; if (Math.abs(d) < 120) va = clamp(va + d * .004, -.6, .6); }, { passive: true });
     el.addEventListener("pointerenter", () => { read = true; });
     el.addEventListener("pointerleave", () => { read = false; });
     watch(el, () => { if (live(el)) run(sway); });
@@ -49,20 +49,6 @@ const own: Record<string, (el: HTMLElement) => () => void> = {
     el.addEventListener("pointerleave", () => { mine = false; });
     look(el);
     return () => { go(0); timer ||= window.setInterval(() => { if (live(el) && !mine) go((at + 1) % pairs.length); }, 2800); };
-  },
-
-  // the battery goes from scale to scale and every needle stops at the same mark
-  trip: (el) => {
-    const battery = $(".battery", el)!, scales = $$(":scope > span", el);
-    let t = 0;
-    const move = (dt: number) => {
-      t += dt / 1.7;
-      const p = Math.min(t, 2.5), i = Math.min(2, Math.floor(p)), k = i < 2 ? clamp((p - i - .45) / .55) : 0, pos = i + k * k * (3 - 2 * k), third = el.clientWidth;
-      battery.style.transform = `translate(${(third * (pos * 2 + 1) / 6).toFixed(1)}px,${(-4 * k * (1 - k) * 34).toFixed(1)}px)`;
-      scales.forEach((s, n) => s.style.setProperty("--a", mix(-135, [45, 48, 43][n], n < pos - .5 ? 1 : clamp(1.6 - Math.abs(pos - n) * 5)).toFixed(1)));
-      return t < 2.5 && el.classList.contains("on");
-    };
-    return () => { t = 0; run(move); };
   },
 
   // the loupe follows the line of the chart and stops at the points worth reading
@@ -144,7 +130,7 @@ export function wakes() {
     clearTimeout(it.late);
     if (!it.share) el.classList.remove("on");
     // a real screen never waits for the ball, and nothing waits for it longer than a moment
-    else if (it.share > .34) { if (it.met || el.matches(".rig")) wake(el); else it.late = window.setTimeout(() => wake(el), el.closest(".track")?.scrollLeft ? 200 : 1400); }
+    else if (it.share > .34) { if (it.met || el.matches(".rig")) wake(el); else it.late = window.setTimeout(() => wake(el), el.closest(".track")?.querySelector(".on") ? 200 : 1400); }
   }), { threshold: [0, .35] });
   all.forEach((_, el) => seen.observe(el));
   return { wake, replay: () => all.forEach((it, el) => { el.classList.remove("on"); if (it.share > .34) wake(el); }) };

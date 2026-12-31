@@ -9,7 +9,7 @@ import { routeMetadata } from "@/lib/seo";
 export const metadata: Metadata = routeMetadata({ path: "/" });
 
 // where the ten tutors' bubbles land, in % of the scene, and how far each leans
-const bubbles = [[1, 0, "-5deg"], [83, 0, "4deg"], [14, 3, "7deg"], [70, 3, "-6deg"], [1, 18, "6deg"], [83, 18, "-5deg"], [13, 22, "-7deg"], [70, 22, "8deg"], [5, 38, "3deg"], [79, 38, "-3deg"]] as const;
+const bubbles = [[1, 1.5, "-5deg"], [83, 1.5, "4deg"], [14, 3, "7deg"], [70, 3, "-6deg"], [1, 18, "6deg"], [83, 18, "-5deg"], [13, 22, "-7deg"], [70, 22, "8deg"], [5, 38, "3deg"], [79, 38, "-3deg"]] as const;
 
 type Link = { text: string; url: string };
 const Links = ({ list }: { list: readonly Link[] }) => <p className="acts">{list.map((l, i) => <a key={l.url} className={i ? undefined : "btn"} href={l.url}>{l.text}</a>)}</p>;
@@ -39,7 +39,7 @@ export default function Home() {
       </section>
 
       <section className="part" id="bank" data-run="rows">
-        <div className="head"><h2>{bank.name}</h2><Go of="bank-row" /><p>{bank.text}</p></div>
+        <div className="head"><h2>{bank.name}</h2><p>{bank.text}</p></div>
         <Shelf id="bank-row" label={bank.name} list={bank.list} />
         <div className="quiet">
           <div><h3>{bank.check.title}</h3><p>{bank.check.text}</p></div>
@@ -82,19 +82,17 @@ export default function Home() {
 
           <article className="slide navy" id="leadloop"><div className="duo">
             <div className="words"><Name of={leadloop} /><p className="big">{leadloop.title}</p><p>{leadloop.text}</p><p><b>{leadloop.label}</b></p><Links list={leadloop.links} /></div>
-            <div className="weigh">
-              <ol className="stops">{leadloop.stops.map((s) => <li key={s}>{s}</li>)}</ol>
-              <div className="scales" data-wake="trip" role="img" aria-label="One battery with a QR code on three scales: at pickup, in the yard and at the recycler. All three show the same weight.">
-                {leadloop.stops.map((s) => <span key={s}><Art n="scale" /><Art n="needle" className="needle" /></span>)}
-                <Art n="battery" className="battery" />
-              </div>
+            <div className="weigh" data-wake="weigh">
+              <Art n="ll-trail" className="trail" alt="The LeadLoop record of one battery: 30.1 kg at pickup, 26.5 kg at the yard, flagged as 12% lighter" />
+              <Art n="ll-alert" className="alert" alt="The alert this raises for the LeadLoop team: check the pickup photo and the scale" />
+              <div className="tel"><span className="glass"><Art n="ll-pickup" alt="The LeadLoop app on a phone: a battery is scanned at pickup" /><Art n="ll-gate" alt="The same app at the recycler, where the battery is weighed again" /><Art n="ll-yard" alt="The same app at the yard: the new weight is within 5% of the first" /></span><Art n="phone" /></div>
             </div>
           </div></article>
         </div>
       </section>
 
       <section className="part won" id="awards" data-run="rows">
-        <div className="head"><h2>{awards.name}</h2><Go of="awards-row" /></div>
+        <div className="head"><h2>{awards.name}</h2></div>
         <Shelf id="awards-row" label={awards.name} list={awards.list} className="lead-row" />
       </section>
 
@@ -136,10 +134,10 @@ export default function Home() {
       </section>
 
       <section className="part" id="certificates" data-run="hung">
-        <div className="head"><h2>{certificates.name}</h2><Go of="papers" /></div>
+        <div className="head"><h2>{certificates.name}</h2></div>
         <div className="wire"><ul className="papers track" id="papers" tabIndex={0} aria-label={certificates.name}>{certificates.list.map((c) => (
           <li key={c.title} data-wake="paper"><div className="leaf hang"><div className="paper"><h3>{c.title}</h3><p className="by">{c.by}</p><p>{c.when}</p><p>{c.text}</p>{"url" in c && <p><a href={c.url}>About the program</a></p>}</div><Art n="clip" className="clip-on" style={vars({ "--x": "16%" })} /><Art n="clip" className="clip-on" style={vars({ "--x": "84%" })} /><Art n="seal" className="seal" /></div></li>
-        ))}</ul></div>
+        ))}</ul><Go of="papers" /></div>
         <p className="aside"><b>{certificates.more.name}.</b> {certificates.more.text}</p>
       </section>
 
