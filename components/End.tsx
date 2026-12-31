@@ -1,3 +1,4 @@
+import Art, { vars } from "./Art";
 import { contact, ending, mailto } from "@/content/copy";
 
 /** The same last screen on every page: the ball rolls into the button. */
@@ -11,10 +12,14 @@ export default function End() {
         <p className="mail">{contact.email}</p>
         <p className="acts"><a href={contact.resume}>Resume</a><a href={contact.linkedin}>LinkedIn</a><a href={contact.github}>GitHub</a></p>
       </div>
-      <figure className="saying">
-        <blockquote cite={ending.quote.from}><p>“{ending.quote.text}”</p></blockquote>
-        <figcaption><b>{ending.quote.by}</b> {ending.quote.mine}</figcaption>
-      </figure>
+      <div className="saying">
+        <figure>
+          <Art n="clip" className="clip-on" style={vars({ "--x": "50%" })} />
+          <blockquote cite={ending.quote.from}><p>{ending.quote.lines.map((l) => <span key={l}>{l} </span>)}</p></blockquote>
+          <figcaption>{ending.quote.by}</figcaption>
+        </figure>
+        <p>{ending.quote.mine}</p>
+      </div>
     </section>
   );
 }

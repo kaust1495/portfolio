@@ -2,6 +2,16 @@
 
 Newest first.
 
+## Rows that never stop (branch `rows-always-move`)
+
+- **All four rows move all the time**, about five times faster. The products row had
+  been held in place by scroll snapping. They wait only for a finger, an arrow or the
+  keyboard, and slow down under a mouse on a link.
+- **The site-work picture** shows his own hair, with the helmet resting on the slab.
+- **The closing quote** is a sheet of paper in its own typeface, with a new quote.
+- **Skills** name particular methods and tools.
+- **Fixed:** on phones, Back could land a little below where the reader had left.
+
 ## Revolving rows, clearer offer and a new resume (branch `rows-and-resume`)
 
 - **New opening and last screen.** Both lead with one real case from start to

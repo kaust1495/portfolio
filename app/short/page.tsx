@@ -36,7 +36,7 @@ export default function ShortPage() {
         </article>
       ))}
       <article><h2>{awards.name}</h2><ul>{awards.list.map((a) => <li key={a.title}><b>{a.title}.</b> {a.text}{"link" in a && a.link.url[0] === "h" && <> <a href={a.link.url}>{a.link.text}</a></>}</li>)}</ul></article>
-      <article><h2>{skills.name}</h2><ul>{skills.list.map((s) => <li key={s.title}><b>{s.title}, with {s.tool}.</b> {s.text}.</li>)}<li>{skills.more}</li></ul></article>
+      <article><h2>{skills.name}</h2><ul>{skills.list.map((s) => <li key={s.title}><b>{s.title} ({s.tool}).</b> {s.text}.</li>)}<li>{skills.more}</li></ul></article>
       <article>
         <h2>{certificates.name}</h2>
         <ul>{certificates.list.map((c) => <li key={c.title}><b>{c.title}.</b> {c.by} ({c.when}). {c.text}.</li>)}<li><b>{certificates.more.name}.</b> {certificates.more.text}</li></ul>

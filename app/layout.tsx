@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import Motion from "@/components/Motion";
 import Pause from "@/components/Pause";
 import Tabs from "@/components/Tabs";
@@ -8,6 +8,8 @@ import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const face = Hanken_Grotesk({ subsets: ["latin"], variable: "--face", display: "swap" });
+// only the quote on the last screen speaks in another voice
+const voice = Newsreader({ subsets: ["latin"], weight: "500", style: "italic", variable: "--voice", display: "swap", preload: false });
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl), authors: [{ name, url: contact.linkedin }], robots: { index: true, follow: true } };
 export const viewport: Viewport = { themeColor: "#f1ebe0" };
@@ -26,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
   };
   return (
-    <html lang="en" className={face.variable} suppressHydrationWarning>
+    <html lang="en" className={`${face.variable} ${voice.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: moves }} /></head>
       <body>
         <a href="#main" className="skip">Skip to content</a>

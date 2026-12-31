@@ -4,7 +4,7 @@
 /* Hallmark · answered F15 · words beside a scene, things on a shelf and papers on a rail are different rows · each row keeps one gap wherever it appears */
 /* Three colours, 60 / 30 / 10: cream, the navy of his suit, the copper of his watch. One typeface, five sizes. */
 :root {
-  --cream: #f1ebe0; --navy: #141d3d; --copper: #e0924a; --edge: #2c3a6b; --gold: #c79a4b; --paper: #fbf7ee;
+  --cream: #f1ebe0; --navy: #141d3d; --copper: #e0924a; --edge: #2c3a6b; --gold: #c79a4b; --paper: #fbf7ee; --clay: #a34f0a;
   --wall: rgba(20,29,61,.24); --lit: rgba(255,255,255,.14); --dim: rgba(20,29,61,.42); --rust: rgba(150,70,10,.3); --hush: rgba(241,235,224,.55);
   --xl: 56px; --l: 36px; --m: 24px; --s: 18px; --xs: 16px;
   --head: 72px; --ball: 36px; --side: max(32px, calc((100% - 1200px)/2)); --ease: cubic-bezier(.2,.8,.2,1);
@@ -105,7 +105,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .navy { background: var(--navy); color: var(--cream); }
 
 /* the opening is one scene: he stands behind a desk, and the desk is the navy half of the page */
-.moves .first { height: calc(var(--scene, 100svh) + 36svh); }
+/* the room the scene stands still in. It is there before the script runs, so a reader who comes back lands where they left */
+.moves .first::after { content: ""; display: block; height: 36svh; }
 .scene { position: relative; background: var(--cream); }
 .moves .scene { position: sticky; top: var(--pin, 72px); }
 .open { --row: clamp(260px, calc((100svh - 600px)*1.95), 470px); position: relative; clip-path: inset(-20vh -100vw 0); padding: 0 var(--side); height: clamp(520px, calc(100svh - 216px), 680px); }
@@ -216,6 +217,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .words p { margin-top: 16px; max-width: 30em; }
 .deck { position: relative; padding-top: 72px; border-bottom: 10px solid var(--edge); }
 .deck .track { margin-top: 24px; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; scroll-snap-type: x mandatory; scroll-padding: 0; }
+/* a row that revolves must not be pulled back to one product */
+.deck .loops { scroll-snap-type: none; }
 .slide { scroll-snap-align: start; display: grid; align-items: end; padding-top: 40px; }
 .slide .duo { width: 100%; align-items: end; }
 .slide .words { align-self: center; padding-bottom: 48px; }
@@ -392,7 +395,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .moves .made.on .m-coins { animation: drop .8s .1s both; }
 .moves .made.on .m-call { animation: boom 1.2s .1s both; }
 .moves .made.on .m-press { animation: press 1.2s .1s both; }
-.moves .made.on .m-law { animation: tilt 2.6s .1s both; }
+.made { isolation: isolate; }
+.made .m-team { z-index: -1; }
+.moves .made.on .m-team { animation: hand 1.6s .1s cubic-bezier(.6,0,.2,1) both; }
 .moves .made.on .m-match { animation: look 2.4s .1s both; }
 @keyframes rankup { 0% { transform: translate(40%, 90%) rotate(12deg); opacity: 0; } 20% { opacity: 1; } 70% { transform: translate(2%, -6%) rotate(-3deg); } }
 @keyframes write { 0% { transform: translate(-52%, -22%); } 25% { transform: translate(-8%, -20%); } 35% { transform: translate(-52%, -2%); } 60% { transform: translate(-12%, 0); } 70% { transform: translate(-52%, 20%); } 90% { transform: translate(-8%, 20%); } }
@@ -400,7 +405,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @keyframes drop { 0% { transform: translateY(-70%); opacity: 0; } 30% { opacity: 1; } 60% { transform: none; animation-timing-function: ease-out; } 78% { transform: translateY(-9%); animation-timing-function: ease-in; } }
 @keyframes boom { 0% { transform: rotate(-112deg); } 70% { transform: rotate(8deg); } }
 @keyframes press { 20%, 55% { transform: translateY(-14%); } 35%, 70% { transform: translateY(7%); } }
-@keyframes tilt { 0% { transform: rotate(9deg); } 35% { transform: rotate(-6deg); } 65% { transform: rotate(3deg); } 85% { transform: rotate(-1deg); } }
 @keyframes look { 0% { transform: translate(-22%, -46%); } 30% { transform: translate(4%, -40%); } 60% { transform: translate(-22%, -10%); } }
 .m-gauge { transform: rotate(46deg); }
 
@@ -421,10 +425,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @keyframes seal { 0% { opacity: 0; transform: scale(2.1) rotate(-30deg); } 60% { opacity: 1; transform: scale(.92); } }
 
 .end { position: relative; border-top: 10px solid var(--edge); padding: 88px var(--side) 72px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px; align-items: center; }
-.saying { max-width: 500px; justify-self: end; }
-.saying blockquote { font-size: var(--l); line-height: 1.25; font-weight: 500; text-wrap: balance; }
-.saying figcaption { margin-top: 24px; font-size: var(--s); max-width: 27em; }
-.saying b { display: block; font-weight: 600; margin-bottom: 12px; }
+/* someone else's words: a sheet of paper in another hand, held by a clip */
+.saying { width: 100%; max-width: 440px; justify-self: end; }
+.saying figure { position: relative; margin: 0; padding: 64px 40px 32px; background: var(--cream); color: var(--navy); rotate: -2deg; box-shadow: 0 24px 40px var(--wall); }
+.saying .clip-on { position: absolute; width: 46px; left: var(--x); margin-left: -23px; top: -22px; }
+.saying blockquote { margin: 0; font: italic 500 var(--xl)/1.1 var(--voice), Georgia, serif; }
+.saying blockquote span { display: block; }
+.saying blockquote span:nth-child(2) { color: var(--clay); padding-left: .6em; }
+.saying figcaption { margin-top: 24px; padding-top: 16px; border-top: 1px solid currentColor; font-size: var(--xs); }
+.saying > p { margin-top: 24px; font-size: var(--s); }
 .end h2 { max-width: 13em; margin-bottom: 24px; }
 /* one problem from start to finish; the result is the line to remember */
 .traced { margin: 0 0 32px; max-width: 460px; font-size: var(--s); }
@@ -619,6 +628,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .short article { grid-template-columns: minmax(0,1fr); padding: 24px 0; }
 }
 @media (max-width: 600px) {
+  .pairs li { grid-template-columns: minmax(0,1fr); }
+  .pairs .tool { justify-self: start; }
+  .saying figure { padding: 40px 32px 24px; }
   /* one item at a time, in the middle, with an arrow on either side */
   :is(.ledge, .wire) .track { mask: none; }
   :is(.shelf, .papers) > li { scroll-snap-align: center; }
