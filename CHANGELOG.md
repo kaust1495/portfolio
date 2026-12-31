@@ -2,6 +2,21 @@
 
 Newest first.
 
+## Revolving rows, clearer offer and a new resume (branch `rows-and-resume`)
+
+- **New opening and last screen.** Both lead with one real case from start to
+  finish: the problem, its root cause, the fix and the result.
+- **Rows revolve without end** and stop while you read or touch them. Each row's
+  arrows now sit on the row itself.
+- **LeadLoop shows real screens** from its own demo.
+- **The motion switch has a label.** Phones and tablets also ask once: keep it
+  moving or read it still.
+- **A closing quote**, with its source linked in the page.
+- **New one-page resume** for product and founder's office roles, with working links.
+- **Fixed:** pictures and text cut at the edges on phones and tablets, the copper
+  line crossing words, an empty button on Summary, and swipes on a touch screen
+  that could leave the site.
+
 ## New look (branch `one-ball`)
 
 - **One copper ball** rolls down the page and sets each achievement going, then

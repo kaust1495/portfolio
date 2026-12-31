@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Art, { vars } from "./Art";
+import Go from "./Go";
 import { art } from "@/content/art";
 
 /* One object for each achievement. Without scripts, or with motion turned off, every object is shown in its finished state. */
@@ -77,6 +78,7 @@ export function Shelf({ id, label, list, className = "" }: { id: string; label: 
           );
         })}
       </ul>
+      <Go of={id} />
     </div>
   );
 }

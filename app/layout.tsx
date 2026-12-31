@@ -34,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Plain links, because the motion script has to start afresh on each page. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="name" href="/">{name}</a>
-          <nav aria-label="Main"><Tabs /></nav>
           <Pause />
+          <nav aria-label="Main"><Tabs /></nav>
           <details className="menu"><summary>Menu</summary><nav aria-label="Main"><Tabs /></nav></details>
           <a className="btn" href={mailto}>Email me</a>
         </header>
