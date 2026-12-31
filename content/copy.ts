@@ -177,14 +177,14 @@ export const ending = {
     ["Result", "About 40% less deployment lag"],
   ],
   quote: {
-    lines: ["Go see,", "ask why,", "show respect."],
-    by: "Fujio Cho, former chairman of Toyota",
-    from: "https://www.lean.org/the-lean-post/articles/how-to-go-to-the-gemba-go-see-ask-why-show-respect",
+    lines: ["Make it work,", "make it right,", "make it fast."],
+    by: "Usually credited to Kent Beck, software engineer",
+    from: "https://www.epicweb.dev/principles/craft/thinking-like-craftsperson/make-it-work-make-it-right-make-it-fast",
     mine: "How I do it",
     how: [
-      ["Go see", "I interviewed 10 tutors before I built FeeSathi"],
-      ["Ask why", "I traced failing releases to servers that no longer matched"],
-      ["Show respect", "In Helix, a proof of concept, the engineer has the final say"],
+      ["Make it work", "FirmQuote is live: a client approves a fixed price on one link"],
+      ["Make it right", "I traced failing releases to servers that no longer matched"],
+      ["Make it fast", "About 40% less deployment lag, 50+ servers consolidated"],
     ],
   },
 };
