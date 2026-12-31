@@ -118,20 +118,20 @@ export const years = {
 /* Every skill stands next to a tool and the work that shows both. */
 export const skills = {
   name: "Skills",
-  line: "Each row pairs a business skill with a tool, next to the work I used them for.",
+  line: "Each row pairs a skill with its tools, next to the work I used them for.",
   sides: ["Business", "Technical"],
   list: [
-    { art: "rank", title: "Deciding what to fix first", tool: "Ansible, Jenkins", text: "2.5 hours a day saved for a team of 11" },
-    { art: "match", title: "Finding the real cause", tool: "OpenShift", text: "About 40% less deployment lag, 50+ servers consolidated" },
-    { art: "talk", title: "User research", tool: "TypeScript, Next.js", text: "10 tutors interviewed, then FeeSathi built for them" },
-    { art: "gauge", title: "Measuring a product", tool: "PostHog", text: "FirmQuote counts a quote only when the client opens it" },
-    { art: "call", title: "Working across teams", tool: "Jira", text: "5 teams in 2 countries, 10 quarterly releases on time" },
-    { art: "write", title: "Writing requirements", tool: "Data migration", text: "1,000+ legal records moved to a new system on time" },
-    { art: "coins", title: "Margins and cash", tool: "Excel", text: "Shopkar finished profitable" },
-    { art: "press", title: "Keeping people in control", tool: "AI agents", text: "Helix, a proof of concept: an engineer approves each release" },
-    { art: "law", title: "Explaining things simply", tool: "AI models", text: "FirstStep names the Act and Section behind each answer" },
+    { art: "rank", title: "MoSCoW prioritisation", tool: "Ansible, Jenkins, CI/CD", text: "2.5 hours a day saved for a team of 11" },
+    { art: "match", title: "Root cause analysis", tool: "OpenShift, server consolidation", text: "About 40% less deployment lag, 50+ servers consolidated" },
+    { art: "talk", title: "Customer interviews", tool: "TypeScript, Next.js", text: "10 tutors interviewed, then FeeSathi built for them" },
+    { art: "gauge", title: "Product metrics and pricing", tool: "PostHog events, online billing", text: "FirmQuote counts a quote only when the client opens it" },
+    { art: "call", title: "Vendor and stakeholder management", tool: "Jira, Agile, UAT", text: "5 teams in 2 countries, 10 quarterly releases on time" },
+    { art: "write", title: "Writing business requirements", tool: "Captiva, data migration", text: "1,000+ legal records moved to a new system on time" },
+    { art: "coins", title: "P&L, margins and supplier choice", tool: "Excel, weekly cash flow", text: "Shopkar finished profitable in 11 weeks" },
+    { art: "press", title: "Risk controls and approvals", tool: "Audit trail, rollback design", text: "Helix, a proof of concept: an engineer approves each release" },
+    { art: "team", title: "Training and release guides", tool: "GitHub, application security", text: "9 internal trainings, new joiners releasing in under 2 weeks" },
   ],
-  more: "Also: C#, .NET 8, SQL, Python, REST APIs, Splunk and GitHub.",
+  more: "Also: C#, .NET 8, SQL, Python, REST APIs and Splunk.",
 } as const;
 
 export const certificates = {
@@ -172,9 +172,9 @@ export const ending = {
     ["Result", "About 40% less deployment lag"],
   ],
   quote: {
-    text: "The person that turns over the most rocks wins the game.",
-    by: "Peter Lynch, investor",
-    from: "https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html",
+    lines: ["Go see,", "ask why,", "show respect."],
+    by: "Fujio Cho, former chairman of Toyota",
+    from: "https://www.lean.org/the-lean-post/articles/how-to-go-to-the-gemba-go-see-ask-why-show-respect",
     mine: "My version: I asked 10 tutors before I built FeeSathi, and at least 5 drivers before LeadLoop.",
   },
 };

@@ -68,8 +68,6 @@ export const art = {
   "s-coins-b": [400, 316],
   "s-gauge-a": [400, 255],
   "s-gauge-b": [400, 255],
-  "s-law-a": [400, 321],
-  "s-law-b": [400, 321],
   "s-match-a": [400, 390],
   "s-match-b": [400, 390],
   "s-press-a": [400, 231],

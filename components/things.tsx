@@ -54,9 +54,9 @@ const objects = {
   sankalp: Sankalp, quiz: Quiz, fund: Fund, silver: () => <Medal n="medal-silver" />, bronze: () => <Medal n="medal-bronze" />, hands: Hands, thanks: Thanks,
 };
 
-type Work = "talk" | "rank" | "write" | "gauge" | "coins" | "call" | "press" | "law" | "match";
+type Work = "talk" | "rank" | "write" | "gauge" | "coins" | "call" | "press" | "team" | "match";
 /** The point each moving half turns around, in % of the picture. */
-const pivot: Partial<Record<Work, string>> = { gauge: "50% 79%", call: "8% 60%", law: "50% 12%" };
+const pivot: Partial<Record<Work, string>> = { gauge: "50% 79%", call: "8% 60%", team: "50% 50.1%" };
 export const Machine = ({ art: a }: { art: Work }) => (
   <div className="set"><Art n={`s-${a}-a`} /><Art n={`s-${a}-b`} className={`m-${a}`} style={vars({ "--o": pivot[a] ?? "50% 50%" })} /></div>
 );

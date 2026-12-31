@@ -92,7 +92,6 @@ export function ball(wake: (el: HTMLElement) => void) {
   // the opening: along his desk, past the four proofs, and off its edge
   const opening = (first: HTMLElement) => {
     const scene = $(".scene")!, desk = $(".desk")!;
-    root.style.setProperty("--scene", `${scene.offsetHeight}px`);
     const pin = Math.min(H, V - scene.offsetHeight), foot = top(first) + first.offsetHeight;
     root.style.setProperty("--pin", `${pin}px`);
     const deskY = () => desk.getBoundingClientRect().top + 5 - r;

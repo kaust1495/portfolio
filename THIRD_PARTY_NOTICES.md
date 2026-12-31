@@ -1,6 +1,6 @@
 # Hanken Grotesk
 
-The site's one font, downloaded from Google Fonts when the site is built (`app/layout.tsx`) and served from the site's own address. The letter shapes are unchanged.
+The site's main font, downloaded from Google Fonts when the site is built (`app/layout.tsx`) and served from the site's own address. The letter shapes are unchanged.
 Source: https://github.com/marcologous/hanken-grotesk
 
 Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
@@ -96,3 +96,12 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+# Newsreader
+
+Used for the quote on the last screen only, downloaded from Google Fonts when the site is built (`app/layout.tsx`) and served from the site's own address. The letter shapes are unchanged.
+Source: https://github.com/productiontype/Newsreader
+
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+
+Licensed under the SIL Open Font License, Version 1.1, the same text as above.
