@@ -15,7 +15,7 @@ defect is already gone, note it and move on.
 
 ### 0.1 Canonical and og:url leak into five routes
 `/work`, `/about`, `/lab`, `/playground`, `/decisions` each ship
-`<link rel="canonical" href="https://kaustubhjain.vercel.app">` — the homepage
+`<link rel="canonical" href="https://kaustubhjain.me">` — the homepage
 URL. This instructs search engines to treat them as duplicates. `og:url` is
 wrong on the same five. The root layout's metadata is being inherited.
 

@@ -32,7 +32,7 @@ here is invented on the site — where a fact was shaky, the copy stays qualitat
 9. **Photo** — none on the site. Want one? (headshot in About / hero.)
 10. **Résumé PDF** — currently serving `New/Kaustubh Jain_Resume.pdf` (the PM one-pager).
     Confirm that's the version to publish, or give me the final one.
-11. **Domain** — deploying to `kaustubhjain.vercel.app`. Custom domain later?
+11. **Domain** — live on `kaustubhjain.me` (Namecheap, via Vercel). Resolved.
 12. **LinkedIn deep-dive** — you offered to let me pull achievements from LinkedIn. Not
     done yet; the LinkedIn PDF export in the folder was used. Say the word.
 

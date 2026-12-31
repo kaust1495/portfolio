@@ -2,6 +2,12 @@
 
 The register is meant to visibly evolve. Newest first.
 
+## Custom domain — 31 Dec 2026
+
+- Site now served at `kaustubhjain.me`. Canonicals, `siteUrl`, the metadata
+  check and the FirstStep link point to it; `kaustubhjain.vercel.app` should
+  redirect to it (set in Vercel Domains).
+
 ## Audit fixes — 2 Nov 2026 (branch `fix/audit-findings`)
 
 - **No third-party text on the homepage.** The live Hacker News headline is

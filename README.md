@@ -52,7 +52,7 @@ Motion starts only on request, stops after one six-second run, pauses outside th
 
 The persistent-scene and time-indexed-marker pattern is adapted from Bang Motion's MIT starter, not a global installation of its plugin. See `THIRD_PARTY_NOTICES.md`. The drawing/art repositories and paid Vox Director route are not needed for this Blueprint portfolio change.
 
-Live case study: https://kaustubhjain.vercel.app/work/firststep .
+Live case study: https://kaustubhjain.me/work/firststep .
 
 ## Deploy
 

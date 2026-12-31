@@ -6,7 +6,7 @@ const $=s=>root.querySelector(s),NS='http://www.w3.org/2000/svg';
 const q=new URLSearchParams(location.search);
 const S=[
 {id:'hub',n:'Kaustubh',k:'hub',x:1.5,y:1.5,s:2,h:70,tag:'Start here',d:"Three years at Bank of America shipping banking infrastructure, now at Masters' Union. Follow the road. Every stop is something I built, and it plays when you arrive."},
-{id:'firststep',n:'FirstStep',k:'court',x:5.5,y:3,s:1.8,h:60,tag:'Shipped product',d:'A plain-language guide to Indian law and the next step to take: the Act and Section, the official source, and an honest line between information and advice.',l:'https://kaustubhjain.vercel.app/work/firststep'},
+{id:'firststep',n:'FirstStep',k:'court',x:5.5,y:3,s:1.8,h:60,tag:'Shipped product',d:'A plain-language guide to Indian law and the next step to take: the Act and Section, the official source, and an honest line between information and advice.',l:'https://kaustubhjain.me/work/firststep'},
 {id:'helix',n:'Helix',k:'tower',x:9.5,y:1.5,s:1.3,h:150,tag:'At Bank of America',d:'A governed agentic-AI framework for CI/CD, designed around scoped permissions, approval gates, an audit trail and rollback.'},
 {id:'leadloop',n:'LeadLoop',k:'loop',x:13,y:5,s:1.8,h:56,tag:'Case competition',d:'Built for the SANKALP grand finale: a research-backed model, a finale deck and a two-minute film.'},
 {id:'superr',n:'SupeRR Selector',k:'stadium',x:10,y:8.5,s:2.4,h:44,tag:'Hackathon',d:"Exploratory model for the Round 1 brief of Unstop's SupeRR Selector Season 2 (Rajasthan Royals, IPL 2027 auction): rank 10 batters and 10 bowlers on reliability under pressure."},

@@ -15,7 +15,7 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/kaustubh-jain-495459243",
   resumeHref: "/kaustubh-jain-resume.pdf",
   // Drives metadataBase / OG / sitemap / JSON-LD.
-  siteUrl: "https://kaustubhjain.vercel.app",
+  siteUrl: "https://kaustubhjain.me",
 } as const;
 
 export const hero = {
